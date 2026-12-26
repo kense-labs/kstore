@@ -1,0 +1,60 @@
+{
+  "schema": "kense-os.capabilities.v1",
+  "actions": [
+    {
+      "id": "semver.compare",
+      "title": "Compare two SemVer versions",
+      "description": "Return -1, 0, or 1 ordering and whether left and right share API compatibility.",
+      "kind": "query",
+      "input": "schemas/cmp_in.json",
+      "output": "schemas/cmp_out.json",
+      "permissions": [],
+      "effects": [],
+      "supportsDryRun": false,
+      "idempotency": "safe",
+      "execution": "sync",
+      "errors": [
+        "INVALID_INPUT"
+      ],
+      "examples": [
+        {
+          "input": {
+            "left": "1.2.0",
+            "right": "1.5.3"
+          },
+          "output": {
+            "order": -1,
+            "compatible": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "semver.bump",
+      "title": "Bump a SemVer version",
+      "description": "Increment major, minor, or patch segment according to SemVer 2.0.0 reset rules.",
+      "kind": "query",
+      "input": "schemas/bump_in.json",
+      "output": "schemas/bump_out.json",
+      "permissions": [],
+      "effects": [],
+      "supportsDryRun": false,
+      "idempotency": "safe",
+      "execution": "sync",
+      "errors": [
+        "INVALID_INPUT"
+      ],
+      "examples": [
+        {
+          "input": {
+            "version": "1.4.2",
+            "level": "minor"
+          },
+          "output": {
+            "next": "1.5.0"
+          }
+        }
+      ]
+    }
+  ]
+}

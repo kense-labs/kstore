@@ -1,0 +1,34 @@
+{
+  "schema": "kense-os.capabilities.v1",
+  "actions": [
+    {
+      "id": "net.ip_in_cidr",
+      "title": "Check IPv4 membership in a CIDR block",
+      "description": "Parse IPv4 address and CIDR prefix, returning validity, subnet match, and RFC 1918/loopback status.",
+      "kind": "query",
+      "input": "schemas/cidr_in.json",
+      "output": "schemas/cidr_out.json",
+      "permissions": [],
+      "effects": [],
+      "supportsDryRun": false,
+      "idempotency": "safe",
+      "execution": "sync",
+      "errors": [
+        "INVALID_INPUT"
+      ],
+      "examples": [
+        {
+          "input": {
+            "ip": "10.24.1.8",
+            "cidr": "10.24.0.0/16"
+          },
+          "output": {
+            "valid": true,
+            "matched": true,
+            "isPrivate": true
+          }
+        }
+      ]
+    }
+  ]
+}

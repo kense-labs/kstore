@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "order": {
+      "type": "integer",
+      "minimum": -1,
+      "maximum": 1
+    },
+    "compatible": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "order",
+    "compatible"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "chars": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "words": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "lines": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "readMinutes": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "chars",
+    "words",
+    "lines",
+    "readMinutes"
+  ],
+  "additionalProperties": false
+}

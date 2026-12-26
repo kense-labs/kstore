@@ -1,0 +1,25 @@
+{
+  "schema": "kense-os.conformance.v1",
+  "cases": [
+    {
+      "id": "text.upper.basic",
+      "action": "text.upper",
+      "input": {
+        "text": "hello kense"
+      },
+      "output": {
+        "text": "HELLO KENSE"
+      }
+    },
+    {
+      "id": "text.slugify.basic",
+      "action": "text.slugify",
+      "input": {
+        "text": "Kense OS — AI Store v1!"
+      },
+      "output": {
+        "slug": "kense-os-ai-store-v1"
+      }
+    }
+  ]
+}

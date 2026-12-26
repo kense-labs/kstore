@@ -1,0 +1,29 @@
+{
+  "schema": "kense-os.conformance.v1",
+  "cases": [
+    {
+      "id": "json.valid_obj",
+      "action": "json.validate",
+      "input": {
+        "payload": "{\"app\":\"kstore\",\"v\":1}"
+      },
+      "output": {
+        "valid": true,
+        "bytes": 22,
+        "rootKind": "object"
+      }
+    },
+    {
+      "id": "json.invalid_trailing",
+      "action": "json.validate",
+      "input": {
+        "payload": "[1, 2,]"
+      },
+      "output": {
+        "valid": false,
+        "bytes": 7,
+        "rootKind": "invalid"
+      }
+    }
+  ]
+}

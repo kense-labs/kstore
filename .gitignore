@@ -1,0 +1,21 @@
+# Build artifacts
+build/
+dist/
+*.kapp
+*.elf
+*.o
+*.c
+!server/*.c
+
+# Web
+web/node_modules/
+web/dist/
+web/src/generated/
+web/public/catalog.json
+
+# OS & editor
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/

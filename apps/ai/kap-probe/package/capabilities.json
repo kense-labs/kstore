@@ -1,0 +1,34 @@
+{
+  "schema": "kense-os.capabilities.v1",
+  "actions": [
+    {
+      "id": "kap.check_id",
+      "title": "Verify KAP v1 app id and version rules",
+      "description": "Check whether an app id and version string satisfy Kense OS KAP-01 and KAP-10 constraints.",
+      "kind": "query",
+      "input": "schemas/kap_in.json",
+      "output": "schemas/kap_out.json",
+      "permissions": [],
+      "effects": [],
+      "supportsDryRun": false,
+      "idempotency": "safe",
+      "execution": "sync",
+      "errors": [
+        "INVALID_INPUT"
+      ],
+      "examples": [
+        {
+          "input": {
+            "id": "ledger-math",
+            "version": "1.0.0"
+          },
+          "output": {
+            "idValid": true,
+            "versionValid": true,
+            "compliant": true
+          }
+        }
+      ]
+    }
+  ]
+}

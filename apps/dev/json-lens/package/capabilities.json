@@ -1,0 +1,33 @@
+{
+  "schema": "kense-os.capabilities.v1",
+  "actions": [
+    {
+      "id": "json.validate",
+      "title": "Validate RFC 8259 JSON payload",
+      "description": "Parse a JSON string strictly and report valid status, byte count, and root JSON value kind.",
+      "kind": "query",
+      "input": "schemas/json_in.json",
+      "output": "schemas/json_out.json",
+      "permissions": [],
+      "effects": [],
+      "supportsDryRun": false,
+      "idempotency": "safe",
+      "execution": "sync",
+      "errors": [
+        "INVALID_INPUT"
+      ],
+      "examples": [
+        {
+          "input": {
+            "payload": "{\"app\":\"kstore\",\"v\":1}"
+          },
+          "output": {
+            "valid": true,
+            "bytes": 22,
+            "rootKind": "object"
+          }
+        }
+      ]
+    }
+  ]
+}

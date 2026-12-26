@@ -1,0 +1,29 @@
+{
+  "schema": "kense-store.app-meta.v1",
+  "id": "stats-kit",
+  "category": "data",
+  "featured": false,
+  "icon": "bar-chart",
+  "subsystem": "KObserve · KTrain",
+  "tags": [
+    "statistics",
+    "metrics",
+    "summary",
+    "analytics"
+  ],
+  "maintainer": "kense-labs",
+  "license": "Apache-2.0",
+  "status": "verified",
+  "name": {
+    "zh": "描述统计工具包",
+    "en": "Stats Kit"
+  },
+  "tagline": {
+    "zh": "离线整数序列描述统计：极值、极差与均值计算",
+    "en": "Offline descriptive statistics: min, max, range & integer mean"
+  },
+  "description": {
+    "zh": "面向 KObserve 指标快检与实验评估的离线统计工具，接受整数样本序列并返回样本量、最小值、最大值、极差及整数均值，由 K 原生证明器确保极差非负。",
+    "en": "Offline descriptive statistics helper for KObserve metrics and evaluation runs, returning count, min, max, proved non-negative range, and integer mean."
+  }
+}

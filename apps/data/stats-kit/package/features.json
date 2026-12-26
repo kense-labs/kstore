@@ -1,0 +1,16 @@
+{
+  "schema": "kense-os.features.v1",
+  "features": [
+    {
+      "id": "desc-stats",
+      "name": "Descriptive summary statistics",
+      "gui": "Console > Summary Stats",
+      "actions": [
+        "stats.summary"
+      ],
+      "tests": [
+        "stats.basic"
+      ]
+    }
+  ]
+}

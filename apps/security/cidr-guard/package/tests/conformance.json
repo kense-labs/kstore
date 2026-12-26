@@ -1,0 +1,31 @@
+{
+  "schema": "kense-os.conformance.v1",
+  "cases": [
+    {
+      "id": "cidr.private_hit",
+      "action": "net.ip_in_cidr",
+      "input": {
+        "ip": "10.24.1.8",
+        "cidr": "10.24.0.0/16"
+      },
+      "output": {
+        "valid": true,
+        "matched": true,
+        "isPrivate": true
+      }
+    },
+    {
+      "id": "cidr.public_miss",
+      "action": "net.ip_in_cidr",
+      "input": {
+        "ip": "8.8.8.8",
+        "cidr": "192.168.0.0/16"
+      },
+      "output": {
+        "valid": true,
+        "matched": false,
+        "isPrivate": false
+      }
+    }
+  ]
+}

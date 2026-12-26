@@ -1,0 +1,7 @@
+package {
+    name = "kstore-server"
+    version = "0.1.0"
+}
+dependencies {}
+build { entry = "main.k" output = "build" }
+toolchain { version = "0.9.3" }

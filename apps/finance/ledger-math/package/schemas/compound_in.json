@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "principalCents": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000000000
+    },
+    "rateBps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "periods": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120
+    }
+  },
+  "required": [
+    "principalCents",
+    "rateBps",
+    "periods"
+  ],
+  "additionalProperties": false
+}

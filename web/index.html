@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (() => {
+        let mode = "light";
+        try {
+          const saved = localStorage.getItem("kstore.theme") || localStorage.getItem("kstack.theme");
+          if (saved === "dark" || saved === "light") mode = saved;
+        } catch {
+          // Storage may be unavailable; default to light theme matching KStack.
+        }
+        document.documentElement.dataset.theme = mode;
+        document.documentElement.classList.toggle("dark", mode === "dark");
+        document.documentElement.style.colorScheme = mode;
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="KStore — AI-Native Application Monorepo & Store for the Kense OS Subsystem (KRun + KNix + KAP v1)" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>KStore · Kense OS AI-Native Apps</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

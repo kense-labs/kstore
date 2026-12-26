@@ -1,0 +1,93 @@
+{
+  "schema": "kense-store.categories.v1",
+  "categories": [
+    {
+      "id": "office",
+      "icon": "briefcase",
+      "badgeColor": "blue",
+      "name": { "zh": "办公", "en": "Office" },
+      "short": { "zh": "文档纪要与表格计算", "en": "Docs, briefs & sheets" },
+      "description": {
+        "zh": "面向 KOffice 与日常协作的 AI Native 办公应用，支持会议纪要提炼、待办抽取与确定性表格公式求值。",
+        "en": "AI-Native productivity apps for KOffice and daily workflows: brief analysis, action extraction, and deterministic spreadsheet evaluation."
+      }
+    },
+    {
+      "id": "games",
+      "icon": "gamepad",
+      "badgeColor": "violet",
+      "name": { "zh": "游戏", "en": "Games" },
+      "short": { "zh": "棋局引擎与规则推演", "en": "Game engines & tabletop rules" },
+      "description": {
+        "zh": "运行于 Kense OS 离线沙箱的确定性棋局分析、桌游骰子概率与交互式规则推演应用。",
+        "en": "Deterministic board evaluators, tabletop dice engines, and rule simulators running offline inside the Kense OS sandbox."
+      }
+    },
+    {
+      "id": "tools",
+      "icon": "wrench",
+      "badgeColor": "cyan",
+      "name": { "zh": "工具", "en": "Tools" },
+      "short": { "zh": "文本处理与调度解析", "en": "Text utilities & scheduling" },
+      "description": {
+        "zh": "高频本地效率工具：文本编解码、规范化 Slug、Cron 调度表达式校验与人类可读解释。",
+        "en": "Everyday local-first utilities: text transforms, slug normalization, cron validation, and schedule inspection."
+      }
+    },
+    {
+      "id": "finance",
+      "icon": "finance",
+      "badgeColor": "emerald",
+      "name": { "zh": "金融", "en": "Finance" },
+      "short": { "zh": "整数精算与量化风控", "en": "Ledger math & quant risk" },
+      "description": {
+        "zh": "面向 KTrade 与财务智能体的高精度金融计算应用，采用定点数整数精算与形式化边界校验，杜绝浮点漂移。",
+        "en": "Precision financial computation for KTrade and finance agents using integer-cent arithmetic and formally verified bounds."
+      }
+    },
+    {
+      "id": "dev",
+      "icon": "code",
+      "badgeColor": "indigo",
+      "name": { "zh": "研发", "en": "Developer" },
+      "short": { "zh": "代码协议与发布门禁", "en": "JSON tooling & release gates" },
+      "description": {
+        "zh": "为 KHub、KPM 与工程智能体打造的研发工具：严格 JSON 校验压缩、SemVer 2.0.0 版本门禁与发布规划。",
+        "en": "Developer tools built for KHub, KPM, and coding agents: strict JSON validation, canonical minification, and SemVer 2.0.0 gates."
+      }
+    },
+    {
+      "id": "ai",
+      "icon": "sparkles",
+      "badgeColor": "amber",
+      "name": { "zh": "智能体", "en": "AI & Agents" },
+      "short": { "zh": "提示词审计与 KAP 质检", "en": "Prompt linting & KAP checks" },
+      "description": {
+        "zh": "服务 KAgent 与 AI 编排工作流的元工具：提示词模板变量审计、Token 预算估算与 KAP v1 协议合规质检。",
+        "en": "Meta-tools for KAgent and agent workflows: prompt variable linting, token budgeting, and KAP v1 contract inspection."
+      }
+    },
+    {
+      "id": "data",
+      "icon": "chart",
+      "badgeColor": "teal",
+      "name": { "zh": "数据", "en": "Data" },
+      "short": { "zh": "结构剖析与统计分析", "en": "CSV profiling & statistics" },
+      "description": {
+        "zh": "本地离线数据剖析与描述统计工具，用于 CSV 结构识别、行列计数、均值分位数与 Z-Score 异常检测。",
+        "en": "Offline data profiling and descriptive statistics: CSV shape inspection, summary stats, and Z-score anomaly checks."
+      }
+    },
+    {
+      "id": "security",
+      "icon": "shield",
+      "badgeColor": "rose",
+      "name": { "zh": "安全", "en": "Security" },
+      "short": { "zh": "摘要校验与网段守卫", "en": "Digest checks & CIDR guards" },
+      "description": {
+        "zh": "零外网依赖的安全合规核验应用：SHA-256 摘要格式核验、口令强度评估与 IPv4 CIDR 策略归属判定。",
+        "en": "Offline security verification apps: SHA-256 digest format validation, password policy scoring, and IPv4 CIDR membership checks."
+      }
+    }
+  ]
+}

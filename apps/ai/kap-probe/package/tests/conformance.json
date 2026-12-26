@@ -1,0 +1,31 @@
+{
+  "schema": "kense-os.conformance.v1",
+  "cases": [
+    {
+      "id": "kap.valid",
+      "action": "kap.check_id",
+      "input": {
+        "id": "ledger-math",
+        "version": "1.0.0"
+      },
+      "output": {
+        "idValid": true,
+        "versionValid": true,
+        "compliant": true
+      }
+    },
+    {
+      "id": "kap.invalid_upper",
+      "action": "kap.check_id",
+      "input": {
+        "id": "BadApp",
+        "version": "01.0.0"
+      },
+      "output": {
+        "idValid": false,
+        "versionValid": false,
+        "compliant": false
+      }
+    }
+  ]
+}

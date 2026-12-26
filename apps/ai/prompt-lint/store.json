@@ -1,0 +1,29 @@
+{
+  "schema": "kense-store.app-meta.v1",
+  "id": "prompt-lint",
+  "category": "ai",
+  "featured": true,
+  "icon": "sparkles",
+  "subsystem": "KAgent · KStack",
+  "tags": [
+    "prompt",
+    "tokens",
+    "llm",
+    "kagent"
+  ],
+  "maintainer": "kense-labs",
+  "license": "Apache-2.0",
+  "status": "verified",
+  "name": {
+    "zh": "提示词与令牌审计",
+    "en": "Prompt Lint"
+  },
+  "tagline": {
+    "zh": "离线估算提示词 Token 预算、剩余额度与模板变量数量",
+    "en": "Offline prompt token budget estimator and `{{var}}` linter"
+  },
+  "description": {
+    "zh": "面向 KAgent 与 KStack 提示词治理的离线质检工具：快速估算提示词字节对应的 Token 消耗、核对上下文预算上限并统计 `{{variable}}` 模板槽位数。",
+    "en": "Offline prompt governance tool for KAgent and KStack. Estimates token usage against budget limits and counts `{{variable}}` template placeholders."
+  }
+}

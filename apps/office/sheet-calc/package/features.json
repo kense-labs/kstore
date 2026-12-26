@@ -1,0 +1,27 @@
+{
+  "schema": "kense-os.features.v1",
+  "features": [
+    {
+      "id": "col-agg",
+      "name": "Column integer aggregates",
+      "gui": "Console > Aggregate",
+      "actions": [
+        "sheet.aggregate"
+      ],
+      "tests": [
+        "sheet.agg.basic"
+      ]
+    },
+    {
+      "id": "tax-calc",
+      "name": "Basis-point tax calculation",
+      "gui": "Console > Tax Total",
+      "actions": [
+        "sheet.tax_total"
+      ],
+      "tests": [
+        "sheet.tax.vat13"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "kense-os.conformance.v1",
+  "cases": [
+    {
+      "id": "csv.rect.ok",
+      "action": "csv.profile",
+      "input": {
+        "csv": "id,name,score\n1,alpha,95\n2,beta,88"
+      },
+      "output": {
+        "rows": 3,
+        "columns": 3,
+        "dataRows": 2,
+        "rectangular": true
+      }
+    },
+    {
+      "id": "csv.jagged",
+      "action": "csv.profile",
+      "input": {
+        "csv": "a,b\n1,2,3"
+      },
+      "output": {
+        "rows": 2,
+        "columns": 2,
+        "dataRows": 1,
+        "rectangular": false
+      }
+    }
+  ]
+}

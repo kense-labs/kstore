@@ -1,0 +1,16 @@
+{
+  "schema": "kense-os.features.v1",
+  "features": [
+    {
+      "id": "prompt-budget",
+      "name": "Token budget & template lint",
+      "gui": "Console > Prompt Budget",
+      "actions": [
+        "prompt.budget"
+      ],
+      "tests": [
+        "prompt.budget.ok"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+@import "tailwindcss";
+@import "./styles.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Exact Zeron semantic token bridge matching kstack/ui/src/app.css */
+@theme inline {
+  --font-sans: var(--font-family-sans);
+  --color-background: var(--surface-base);
+  --color-foreground: var(--fg-default);
+  --color-ring: var(--focus-ring);
+  --color-fg-default: var(--fg-default);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-fg-brand: var(--fg-brand);
+  --color-fg-danger: var(--fg-danger);
+  --color-fg-warning: var(--fg-warning);
+  --color-fg-success: var(--fg-success);
+  --color-fg-info: var(--fg-info);
+  --color-fg-on-primary-action: var(--fg-on-primary-action);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-primary-action: var(--primary-action);
+  --color-primary-action-hover: var(--primary-action-hover);
+  --color-primary-action-active: var(--primary-action-active);
+  --color-secondary-action: var(--secondary-action);
+  --color-secondary-action-hover: var(--secondary-action-hover);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-input: var(--input);
+  --color-hover: var(--hover);
+  --color-active: var(--active);
+  --color-surface: var(--surface-base);
+  --color-surface-base: var(--surface-base);
+  --color-surface-muted: var(--muted);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-floating: var(--surface-floating);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-success-surface: var(--success-surface);
+  --color-warning-surface: var(--warning-surface);
+  --color-danger-surface: var(--danger-surface);
+  --color-info-surface: var(--info-surface);
+  --color-info-surface-raised: var(--info-surface-raised);
+  --shadow-control: var(--shadow-control);
+  --shadow-raised: var(--shadow-raised);
+  --shadow-floating: var(--shadow-floating);
+  --shadow-overlay: var(--shadow-overlay);
+  --text-label: var(--font-size-label);
+  --text-code: var(--font-size-code);
+  --text-body: var(--font-size-body);
+  --text-title: var(--font-size-title);
+  --text-heading: var(--font-size-heading);
+}
+
+:root {
+  --font-family-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --fg-default: #0a0a0a;
+  --fg-muted: #0a0a0abf;
+  --fg-subtle: #0a0a0a99;
+  --fg-brand: #1a1a1a;
+  --fg-danger: #b0140c;
+  --fg-warning: #a74a00;
+  --fg-success: #176b3a;
+  --fg-info: #3d3d3d;
+  --fg-neutral-status: #5a5a5a;
+  --fg-on-primary-action: #ffffff;
+  --danger-strong: #dc2626;
+  --warning-strong: #fa8801;
+  --success-strong: #15803d;
+  --info-strong: #1a1a1a;
+  --brand: #1a1a1a;
+  --brand-hover: #000000;
+  --brand-active: #3d3d3d;
+  --primary-action: #1a1a1a;
+  --primary-action-hover: #000000;
+  --primary-action-active: #3d3d3d;
+  --muted: #f5f5f5;
+  --secondary-action: #f5f5f5;
+  --secondary-action-hover: #e8e8e8;
+  --secondary-action-active: #d1d1d1;
+  --selection: rgb(209 209 209 / 0.4);
+  --danger-surface-subtle: #fef2f2;
+  --danger-surface: #fee2e2;
+  --warning-surface-subtle: #fffbeb;
+  --warning-surface: #fef3c7;
+  --success-surface: #eaf8ef;
+  --info-surface: #e8e8e8;
+  --info-surface-raised: #d1d1d1;
+  --neutral-status-surface: #f5f5f5;
+  --scrim: rgb(0 0 0 / 0.4);
+  --border: rgb(26 26 26 / 0.12);
+  --border-subtle: rgb(26 26 26 / 0.07);
+  --input: #e5e5e5;
+  --input-hover: rgb(23 23 23 / 0.24);
+  --danger-border: #b91c1c;
+  --warning-border: #d06700;
+  --success-border: #23864b;
+  --info-border: #1a1a1a;
+  --focus-ring: #1a1a1a;
+  --hover: rgb(226 226 226 / 0.32);
+  --active: rgb(212 212 212 / 0.45);
+  --surface-base: #f5f5f5;
+  --surface-raised: #eeeeee;
+  --surface-floating: #ffffff;
+  --surface-overlay: #ffffff;
+  --shadow-color: rgb(0 0 0 / 0.06);
+  --shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-raised: 0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color);
+  --shadow-floating: 0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color);
+  --shadow-overlay: 0 0 0 1px var(--shadow-color), 0 2px 6px -1px rgb(0 0 0 / 0.08), 0 12px 24px -6px rgb(0 0 0 / 0.12);
+  --font-size-label: 0.75rem;
+  --line-height-label: 1rem;
+  --font-size-code: 0.8125rem;
+  --line-height-code: 1.5rem;
+  --font-size-body: 0.875rem;
+  --line-height-body: 1.25rem;
+  --font-size-title: 1.125rem;
+  --line-height-title: 1.625rem;
+  --font-size-heading: 1.5rem;
+  --line-height-heading: 2rem;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-panel: 12px;
+  --radius-tray: 16px;
+  --app-header-height: 44px;
+  --app-frame-gap: 12px;
+  --activity-width: 48px;
+}
+
+.dark {
+  --fg-default: #f9f9f9;
+  --fg-muted: #f9f9f9bf;
+  --fg-subtle: #b8b8b8;
+  --fg-brand: #f2f2f2;
+  --fg-danger: #febeac;
+  --fg-warning: #ffdda1;
+  --fg-success: #9de7b4;
+  --fg-info: #c4c4c4;
+  --fg-neutral-status: #8a8a8a;
+  --fg-on-primary-action: #111111;
+  --danger-strong: #f87171;
+  --warning-strong: #ff9314;
+  --success-strong: #4ade80;
+  --info-strong: #f2f2f2;
+  --brand: #f2f2f2;
+  --brand-hover: #ffffff;
+  --brand-active: #c4c4c4;
+  --primary-action: #e8e8e8;
+  --primary-action-hover: #ffffff;
+  --primary-action-active: #c4c4c4;
+  --muted: #2e2e2e;
+  --secondary-action: #2e2e2e;
+  --secondary-action-hover: #424242;
+  --secondary-action-active: #595959;
+  --selection: rgb(89 89 89 / 0.2);
+  --danger-surface-subtle: #450a0a;
+  --danger-surface: #7f1d1d;
+  --warning-surface-subtle: #451a03;
+  --warning-surface: #78350f;
+  --success-surface: #123b25;
+  --info-surface: #3a3a3a;
+  --info-surface-raised: #505050;
+  --neutral-status-surface: #262626;
+  --scrim: rgba(17, 17, 17, 0.65);
+  --border: rgb(255 255 255 / 0.08);
+  --border-subtle: rgb(255 255 255 / 0.05);
+  --input: #404040;
+  --input-hover: rgb(245 245 245 / 0.24);
+  --danger-border: #fca5a5;
+  --warning-border: #ff9314;
+  --success-border: #55c779;
+  --info-border: #c4c4c4;
+  --focus-ring: #f2f2f2;
+  --hover: rgb(226 226 226 / 0.08);
+  --active: rgb(212 212 212 / 0.16);
+  --surface-base: #1b1b1b;
+  --surface-raised: #292929;
+  --surface-floating: #1f1f1f;
+  --surface-overlay: #292929;
+  --shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.25);
+  --shadow-raised: inset 0 1px 0 0 rgba(255,255,255,0.02), inset 0 0 0 1px rgba(255,255,255,0.03), 0 1px 2px rgba(0,0,0,0.22);
+  --shadow-floating: inset 0 1px 0 0 rgba(255,255,255,0.03), 0 0 0 1px rgba(0,0,0,0.16), 0 3px 6px -1.5px rgba(0,0,0,0.28);
+  --shadow-overlay: inset 0 1px 0 0 rgba(255,255,255,0.05), 0 12px 28px -6px rgba(0,0,0,0.5);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+  html, body, #root {
+    min-width: 320px;
+    min-height: 100%;
+    margin: 0;
+  }
+  body {
+    background: var(--surface-base);
+    color: var(--fg-default);
+    font-family: var(--font-family-sans);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+}

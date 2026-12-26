@@ -1,0 +1,29 @@
+{
+  "schema": "kense-store.app-meta.v1",
+  "id": "cron-pulse",
+  "category": "tools",
+  "featured": false,
+  "icon": "clock",
+  "subsystem": "KAct · Kense OS",
+  "tags": [
+    "cron",
+    "schedule",
+    "automation",
+    "parser"
+  ],
+  "maintainer": "kense-labs",
+  "license": "Apache-2.0",
+  "status": "verified",
+  "name": {
+    "zh": "调度表达式解析",
+    "en": "Cron Pulse"
+  },
+  "tagline": {
+    "zh": "严格校验 5 字段标准 Cron 调度表达式与字段边界",
+    "en": "Strict 5-field cron schedule syntax and bounds validator"
+  },
+  "description": {
+    "zh": "在提交定时任务或自动化策略前离线校验标准 5 字段 Cron 表达式（分/时/日/月/周），支持列表、范围与步长，并用形式化契约保证各字段区间边界准确。",
+    "en": "Offline validator for standard 5-field cron schedules supporting wildcards, ranges, lists, and step values with formally verified field bounds."
+  }
+}

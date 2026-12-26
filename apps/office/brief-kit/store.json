@@ -1,0 +1,29 @@
+{
+  "schema": "kense-store.app-meta.v1",
+  "id": "brief-kit",
+  "category": "office",
+  "featured": true,
+  "icon": "file-text",
+  "subsystem": "KOffice · Kense OS",
+  "tags": [
+    "markdown",
+    "meeting",
+    "todo",
+    "koffice"
+  ],
+  "maintainer": "kense-labs",
+  "license": "Apache-2.0",
+  "status": "verified",
+  "name": {
+    "zh": "公文与纪要摘要",
+    "en": "Brief Kit"
+  },
+  "tagline": {
+    "zh": "离线解析会议纪要字数、阅读时长并提取待办行动项",
+    "en": "Offline meeting brief stats and deterministic action-item extraction"
+  },
+  "description": {
+    "zh": "面向 KOffice 与办公智能体的纯 K 离线 KAP 应用。快速统计公文字符、词数、行数与预估阅读分钟数，并按规范解析 `- [ ]` 与 `TODO:` 待办行动项，全程零外网调用、零文档外泄。",
+    "en": "Pure-K offline KAP app for KOffice and productivity agents. Computes exact rune/word/line metrics, reading time, and extracts `- [ ]` / `TODO:` action items with zero network access."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "kense-os.conformance.v1",
+  "cases": [
+    {
+      "id": "sheet.agg.basic",
+      "action": "sheet.aggregate",
+      "input": {
+        "values": "10, 20, 30, 40"
+      },
+      "output": {
+        "count": 4,
+        "sum": 100,
+        "min": 10,
+        "max": 40,
+        "avgInt": 25
+      }
+    },
+    {
+      "id": "sheet.tax.vat13",
+      "action": "sheet.tax_total",
+      "input": {
+        "subtotalCents": 10000,
+        "taxBps": 1300
+      },
+      "output": {
+        "taxCents": 1300,
+        "totalCents": 11300
+      }
+    }
+  ]
+}

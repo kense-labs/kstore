@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "kellyBps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "halfKellyBps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000
+    }
+  },
+  "required": [
+    "kellyBps",
+    "halfKellyBps"
+  ],
+  "additionalProperties": false
+}

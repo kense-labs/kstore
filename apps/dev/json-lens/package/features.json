@@ -1,0 +1,17 @@
+{
+  "schema": "kense-os.features.v1",
+  "features": [
+    {
+      "id": "json-check",
+      "name": "Strict JSON syntax & root check",
+      "gui": "Console > Validate JSON",
+      "actions": [
+        "json.validate"
+      ],
+      "tests": [
+        "json.valid_obj",
+        "json.invalid_trailing"
+      ]
+    }
+  ]
+}

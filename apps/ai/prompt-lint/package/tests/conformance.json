@@ -1,0 +1,19 @@
+{
+  "schema": "kense-os.conformance.v1",
+  "cases": [
+    {
+      "id": "prompt.budget.ok",
+      "action": "prompt.budget",
+      "input": {
+        "text": "Summarize {{topic}} for {{audience}} in 3 bullets.",
+        "maxTokens": 64
+      },
+      "output": {
+        "estimatedTokens": 13,
+        "withinBudget": true,
+        "remainingTokens": 51,
+        "variableCount": 2
+      }
+    }
+  ]
+}

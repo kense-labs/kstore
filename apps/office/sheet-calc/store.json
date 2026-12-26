@@ -1,0 +1,29 @@
+{
+  "schema": "kense-store.app-meta.v1",
+  "id": "sheet-calc",
+  "category": "office",
+  "featured": false,
+  "icon": "table",
+  "subsystem": "KOffice · Kense OS",
+  "tags": [
+    "spreadsheet",
+    "formula",
+    "invoice",
+    "tax"
+  ],
+  "maintainer": "kense-labs",
+  "license": "Apache-2.0",
+  "status": "verified",
+  "name": {
+    "zh": "表格公式求值",
+    "en": "Sheet Calc"
+  },
+  "tagline": {
+    "zh": "确定性整数表格聚合与基点税额精算引擎",
+    "en": "Deterministic integer column aggregates and basis-point tax math"
+  },
+  "description": {
+    "zh": "为电子表格与报销审批流程设计的确定性离线求值器：提供列统计（计数、求和、最小、最大、整除均值）以及基于整数分与基点的税额合计，通过 K 原生证明器验证边界不溢出。",
+    "en": "Deterministic spreadsheet evaluator for KOffice and approval agents. Computes integer series aggregates and basis-point tax totals with formally proved non-negative and upper bounds."
+  }
+}

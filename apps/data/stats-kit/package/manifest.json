@@ -1,0 +1,10 @@
+{
+  "schema": "kense-os.app.v2",
+  "protocol": "kense-os.kap.v1",
+  "id": "stats-kit",
+  "version": "1.0.0",
+  "publisher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "entry": "bin/linux-arm64",
+  "surface": "console",
+  "network": "offline"
+}

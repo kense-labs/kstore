@@ -1,0 +1,17 @@
+{
+  "schema": "kense-os.features.v1",
+  "features": [
+    {
+      "id": "cron-check",
+      "name": "Cron 5-field syntax validator",
+      "gui": "Console > Validate Cron",
+      "actions": [
+        "cron.validate"
+      ],
+      "tests": [
+        "cron.workdays",
+        "cron.invalid_hour"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "kense-os.conformance.v1",
+  "cases": [
+    {
+      "id": "stats.basic",
+      "action": "stats.summary",
+      "input": {
+        "values": "12, 18, 24, 30, 36"
+      },
+      "output": {
+        "count": 5,
+        "min": 12,
+        "max": 36,
+        "range": 24,
+        "meanInt": 24
+      }
+    }
+  ]
+}

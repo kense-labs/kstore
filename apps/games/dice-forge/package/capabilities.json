@@ -1,0 +1,37 @@
+{
+  "schema": "kense-os.capabilities.v1",
+  "actions": [
+    {
+      "id": "dice.roll",
+      "title": "Roll NdM+K deterministically from seed",
+      "description": "Roll `count` dice of `sides` faces plus `modifier` using a deterministic integer LCG from `seed`.",
+      "kind": "query",
+      "input": "schemas/roll_in.json",
+      "output": "schemas/roll_out.json",
+      "permissions": [],
+      "effects": [],
+      "supportsDryRun": false,
+      "idempotency": "safe",
+      "execution": "sync",
+      "errors": [
+        "INVALID_INPUT"
+      ],
+      "examples": [
+        {
+          "input": {
+            "count": 2,
+            "sides": 6,
+            "modifier": 3,
+            "seed": 42
+          },
+          "output": {
+            "total": 7,
+            "minPossible": 5,
+            "maxPossible": 15,
+            "seedNext": 1310387594
+          }
+        }
+      ]
+    }
+  ]
+}

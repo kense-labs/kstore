@@ -1,0 +1,7 @@
+package {
+    name = "json-lens"
+    version = "1.0.0"
+}
+dependencies {}
+build { entry = "src/main.k" output = "build" }
+toolchain { version = "0.9.3" }

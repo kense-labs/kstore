@@ -1,0 +1,29 @@
+{
+  "schema": "kense-os.conformance.v1",
+  "cases": [
+    {
+      "id": "brief.stats.basic",
+      "action": "office.word_stats",
+      "input": {
+        "text": "Kense OS roadmap review\nShip KAP v1 store"
+      },
+      "output": {
+        "chars": 41,
+        "words": 8,
+        "lines": 2,
+        "readMinutes": 1
+      }
+    },
+    {
+      "id": "brief.actions.basic",
+      "action": "office.extract_actions",
+      "input": {
+        "text": "# Sync\n- [ ] Publish kstore\nTODO: Verify KAP signatures\nDone"
+      },
+      "output": {
+        "count": 2,
+        "items": "Publish kstore\nVerify KAP signatures"
+      }
+    }
+  ]
+}

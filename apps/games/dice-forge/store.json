@@ -1,0 +1,29 @@
+{
+  "schema": "kense-store.app-meta.v1",
+  "id": "dice-forge",
+  "category": "games",
+  "featured": false,
+  "icon": "dice",
+  "subsystem": "KX · Kense OS",
+  "tags": [
+    "rpg",
+    "tabletop",
+    "rng",
+    "deterministic"
+  ],
+  "maintainer": "kense-labs",
+  "license": "Apache-2.0",
+  "status": "verified",
+  "name": {
+    "zh": "桌游与规则引擎",
+    "en": "Dice Forge"
+  },
+  "tagline": {
+    "zh": "可重放种子驱动的 TRPG 多面骰与区间校验引擎",
+    "en": "Replayable seeded tabletop RPG dice roller with proved bounds"
+  },
+  "description": {
+    "zh": "面向桌面角色扮演游戏（TRPG）与 AI 主持人（GM Agent）的可重放骰子引擎。显式传入种子即可得到完全可复现的投掷结果、理论上下界与下一状态种子。",
+    "en": "Deterministic tabletop dice engine for RPG campaigns and GM agents. Accepts explicit seeds so every roll is replayable and verifiable with proved min/max bounds."
+  }
+}

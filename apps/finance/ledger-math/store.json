@@ -1,0 +1,29 @@
+{
+  "schema": "kense-store.app-meta.v1",
+  "id": "ledger-math",
+  "category": "finance",
+  "featured": true,
+  "icon": "landmark",
+  "subsystem": "KBill · KTrade",
+  "tags": [
+    "finance",
+    "compound",
+    "ledger",
+    "fixed-point"
+  ],
+  "maintainer": "kense-labs",
+  "license": "Apache-2.0",
+  "status": "verified",
+  "name": {
+    "zh": "复利与账务精算",
+    "en": "Ledger Math"
+  },
+  "tagline": {
+    "zh": "零浮点误差的整数分复利精算与分账守恒引擎",
+    "en": "Zero-float integer-cent compounding and cent-conserving bill split"
+  },
+  "description": {
+    "zh": "专为 KBill 账务对账与金融 Agent 打造的纯整数精算应用。采用分（cents）与基点（bps）进行半入复利计算与精确分账，由 K 证明器严格证明分账守恒恒等式 `base * parts + rem == total`。",
+    "en": "Exact fixed-point finance engine for KBill and finance agents. Computes integer-cent compounding and exact bill splits with K-proved cent conservation (`base * parts + rem == total`)."
+  }
+}

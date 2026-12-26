@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "baseCents": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "remainderCents": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "firstShareCents": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "baseCents",
+    "remainderCents",
+    "firstShareCents"
+  ],
+  "additionalProperties": false
+}

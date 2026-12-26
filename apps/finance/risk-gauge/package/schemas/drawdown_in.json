@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "peakCents": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000000000
+    },
+    "troughCents": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000000000
+    }
+  },
+  "required": [
+    "peakCents",
+    "troughCents"
+  ],
+  "additionalProperties": false
+}

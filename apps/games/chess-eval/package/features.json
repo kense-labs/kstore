@@ -1,0 +1,17 @@
+{
+  "schema": "kense-os.features.v1",
+  "features": [
+    {
+      "id": "fen-material",
+      "name": "FEN validation & centipawn scoring",
+      "gui": "Console > Evaluate FEN",
+      "actions": [
+        "chess.material"
+      ],
+      "tests": [
+        "chess.startpos",
+        "chess.white_up_queen"
+      ]
+    }
+  ]
+}

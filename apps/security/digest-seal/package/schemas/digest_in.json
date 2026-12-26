@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "sha256": {
+      "type": "string",
+      "maxLength": 128
+    }
+  },
+  "required": [
+    "sha256"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "kense-os.conformance.v1",
+  "cases": [
+    {
+      "id": "sec.digest.ok",
+      "action": "security.check_digest",
+      "input": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "output": {
+        "valid": true,
+        "length": 64,
+        "lowercaseHex": true
+      }
+    },
+    {
+      "id": "sec.pwd.strong",
+      "action": "security.password_score",
+      "input": {
+        "password": "Kense#2026!Secure"
+      },
+      "output": {
+        "score": 100,
+        "strong": true,
+        "length": 17
+      }
+    },
+    {
+      "id": "sec.pwd.weak",
+      "action": "security.password_score",
+      "input": {
+        "password": "abc"
+      },
+      "output": {
+        "score": 10,
+        "strong": false,
+        "length": 3
+      }
+    }
+  ]
+}

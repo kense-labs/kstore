@@ -1,0 +1,21 @@
+{
+  "schema": "kense-os.conformance.v1",
+  "cases": [
+    {
+      "id": "dice.2d6_plus_3",
+      "action": "dice.roll",
+      "input": {
+        "count": 2,
+        "sides": 6,
+        "modifier": 3,
+        "seed": 42
+      },
+      "output": {
+        "total": 7,
+        "minPossible": 5,
+        "maxPossible": 15,
+        "seedNext": 1310387594
+      }
+    }
+  ]
+}

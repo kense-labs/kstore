@@ -1,0 +1,27 @@
+{
+  "schema": "kense-os.features.v1",
+  "features": [
+    {
+      "id": "upper",
+      "name": "ASCII uppercase transform",
+      "gui": "Console > Uppercase",
+      "actions": [
+        "text.upper"
+      ],
+      "tests": [
+        "text.upper.basic"
+      ]
+    },
+    {
+      "id": "slug",
+      "name": "Kebab-case slug normalization",
+      "gui": "Console > Slugify",
+      "actions": [
+        "text.slugify"
+      ],
+      "tests": [
+        "text.slugify.basic"
+      ]
+    }
+  ]
+}

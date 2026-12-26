@@ -1,0 +1,35 @@
+{
+  "schema": "kense-os.capabilities.v1",
+  "actions": [
+    {
+      "id": "prompt.budget",
+      "title": "Estimate token budget and template variables",
+      "description": "Estimate token count, remaining context budget, compliance flag, and `{{var}}` placeholder count.",
+      "kind": "query",
+      "input": "schemas/budget_in.json",
+      "output": "schemas/budget_out.json",
+      "permissions": [],
+      "effects": [],
+      "supportsDryRun": false,
+      "idempotency": "safe",
+      "execution": "sync",
+      "errors": [
+        "INVALID_INPUT"
+      ],
+      "examples": [
+        {
+          "input": {
+            "text": "Summarize {{topic}} for {{audience}} in 3 bullets.",
+            "maxTokens": 64
+          },
+          "output": {
+            "estimatedTokens": 13,
+            "withinBudget": true,
+            "remainingTokens": 51,
+            "variableCount": 2
+          }
+        }
+      ]
+    }
+  ]
+}
