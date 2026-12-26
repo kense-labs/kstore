@@ -6,10 +6,10 @@
       "icon": "briefcase",
       "badgeColor": "blue",
       "name": { "zh": "办公", "en": "Office" },
-      "short": { "zh": "文档纪要与表格计算", "en": "Docs, briefs & sheets" },
+      "short": { "zh": "文档、表格、演示与协同", "en": "Docs, sheets, slides & workflows" },
       "description": {
-        "zh": "面向 KOffice 与日常协作的 AI Native 办公应用，支持会议纪要提炼、待办抽取与确定性表格公式求值。",
-        "en": "AI-Native productivity apps for KOffice and daily workflows: brief analysis, action extraction, and deterministic spreadsheet evaluation."
+        "zh": "面向文档处理、电子表格、演示文稿、会议协作与日常办公自动化的 Kense OS 子系统 AI Native 应用。",
+        "en": "AI-Native productivity applications for document authoring, spreadsheets, presentations, and collaborative office workflows on the Kense OS Subsystem."
       }
     },
     {
@@ -17,10 +17,10 @@
       "icon": "gamepad",
       "badgeColor": "violet",
       "name": { "zh": "游戏", "en": "Games" },
-      "short": { "zh": "棋局引擎与规则推演", "en": "Game engines & tabletop rules" },
+      "short": { "zh": "棋牌、互动娱乐与仿真", "en": "Board games, interactive & sim" },
       "description": {
-        "zh": "运行于 Kense OS 离线沙箱的确定性棋局分析、桌游骰子概率与交互式规则推演应用。",
-        "en": "Deterministic board evaluators, tabletop dice engines, and rule simulators running offline inside the Kense OS sandbox."
+        "zh": "运行于 Kense OS 子系统的 AI Native 互动游戏、对弈引擎、桌面规则系统与实时模拟应用。",
+        "en": "AI-Native interactive games, strategy engines, tabletop rule systems, and real-time simulations built for the Kense OS Subsystem."
       }
     },
     {
@@ -28,10 +28,10 @@
       "icon": "wrench",
       "badgeColor": "cyan",
       "name": { "zh": "工具", "en": "Tools" },
-      "short": { "zh": "文本处理与调度解析", "en": "Text utilities & scheduling" },
+      "short": { "zh": "效率工具、文件与系统辅助", "en": "Utilities, files & automation" },
       "description": {
-        "zh": "高频本地效率工具：文本编解码、规范化 Slug、Cron 调度表达式校验与人类可读解释。",
-        "en": "Everyday local-first utilities: text transforms, slug normalization, cron validation, and schedule inspection."
+        "zh": "高频本地效率与系统辅助应用，支持文件转换、格式编解码、定时调度与工作空间自动化。",
+        "en": "Local-first utility applications for file conversion, encoding, scheduling, and workspace automation."
       }
     },
     {
@@ -39,10 +39,10 @@
       "icon": "finance",
       "badgeColor": "emerald",
       "name": { "zh": "金融", "en": "Finance" },
-      "short": { "zh": "整数精算与量化风控", "en": "Ledger math & quant risk" },
+      "short": { "zh": "交易分析、财务与量化风控", "en": "Trading, accounting & risk" },
       "description": {
-        "zh": "面向 KTrade 与财务智能体的高精度金融计算应用，采用定点数整数精算与形式化边界校验，杜绝浮点漂移。",
-        "en": "Precision financial computation for KTrade and finance agents using integer-cent arithmetic and formally verified bounds."
+        "zh": "面向财务核算、行情研究、量化回测、仓位风控与账务对账的高精度 AI Native 金融应用。",
+        "en": "High-precision AI-Native applications for accounting, market research, quantitative analysis, risk management, and ledger reconciliation."
       }
     },
     {
@@ -50,10 +50,10 @@
       "icon": "code",
       "badgeColor": "indigo",
       "name": { "zh": "研发", "en": "Developer" },
-      "short": { "zh": "代码协议与发布门禁", "en": "JSON tooling & release gates" },
+      "short": { "zh": "代码分析、构建与发布", "en": "Code tooling, build & release" },
       "description": {
-        "zh": "为 KHub、KPM 与工程智能体打造的研发工具：严格 JSON 校验压缩、SemVer 2.0.0 版本门禁与发布规划。",
-        "en": "Developer tools built for KHub, KPM, and coding agents: strict JSON validation, canonical minification, and SemVer 2.0.0 gates."
+        "zh": "面向软件工程的 AI Native 开发工具，覆盖代码审查、协议调试、依赖治理与发布流水线。",
+        "en": "AI-Native developer tools for code analysis, protocol debugging, dependency management, and release workflows."
       }
     },
     {
@@ -61,10 +61,10 @@
       "icon": "sparkles",
       "badgeColor": "amber",
       "name": { "zh": "智能体", "en": "AI & Agents" },
-      "short": { "zh": "提示词审计与 KAP 质检", "en": "Prompt linting & KAP checks" },
+      "short": { "zh": "模型编排、提示词与评测", "en": "Orchestration, prompts & evals" },
       "description": {
-        "zh": "服务 KAgent 与 AI 编排工作流的元工具：提示词模板变量审计、Token 预算估算与 KAP v1 协议合规质检。",
-        "en": "Meta-tools for KAgent and agent workflows: prompt variable linting, token budgeting, and KAP v1 contract inspection."
+        "zh": "专为多智能体协同、提示词工程、知识检索、工具路由与模型评测打造的 AI Native 应用。",
+        "en": "AI-Native applications for multi-agent orchestration, prompt engineering, retrieval, tool routing, and model evaluation."
       }
     },
     {
@@ -72,10 +72,10 @@
       "icon": "chart",
       "badgeColor": "teal",
       "name": { "zh": "数据", "en": "Data" },
-      "short": { "zh": "结构剖析与统计分析", "en": "CSV profiling & statistics" },
+      "short": { "zh": "数据清洗、分析与可视化", "en": "ETL, analytics & visualization" },
       "description": {
-        "zh": "本地离线数据剖析与描述统计工具，用于 CSV 结构识别、行列计数、均值分位数与 Z-Score 异常检测。",
-        "en": "Offline data profiling and descriptive statistics: CSV shape inspection, summary stats, and Z-score anomaly checks."
+        "zh": "本地离线数据剖析、结构化转换、统计建模与交互式报表可视化应用。",
+        "en": "Offline data profiling, ETL pipelines, statistical modeling, and interactive analytics applications."
       }
     },
     {
@@ -83,10 +83,32 @@
       "icon": "shield",
       "badgeColor": "rose",
       "name": { "zh": "安全", "en": "Security" },
-      "short": { "zh": "摘要校验与网段守卫", "en": "Digest checks & CIDR guards" },
+      "short": { "zh": "审计、合规、加密与策略", "en": "Audit, compliance & policy" },
       "description": {
-        "zh": "零外网依赖的安全合规核验应用：SHA-256 摘要格式核验、口令强度评估与 IPv4 CIDR 策略归属判定。",
-        "en": "Offline security verification apps: SHA-256 digest format validation, password policy scoring, and IPv4 CIDR membership checks."
+        "zh": "零信任与本地优先的安全应用，涵盖密钥与摘要校验、访问策略审计、漏洞核查与合规巡检。",
+        "en": "Local-first security applications for cryptographic verification, access policy auditing, secret scanning, and compliance checks."
+      }
+    },
+    {
+      "id": "media",
+      "icon": "media",
+      "badgeColor": "orange",
+      "name": { "zh": "媒体", "en": "Media" },
+      "short": { "zh": "图形设计、音视频与创作", "en": "Design, audio, video & studio" },
+      "description": {
+        "zh": "面向图像编辑、音频处理、视频剪辑、矢量制图与多模态内容创作的 AI Native 创意应用。",
+        "en": "AI-Native creative applications for image editing, audio/video processing, vector illustration, and multimodal content creation."
+      }
+    },
+    {
+      "id": "education",
+      "icon": "education",
+      "badgeColor": "blue",
+      "name": { "zh": "教育", "en": "Education" },
+      "short": { "zh": "科研辅助、学习与知识图谱", "en": "Learning, research & science" },
+      "description": {
+        "zh": "面向文献阅读、科学计算、交互式教学与个人知识管理的 AI Native 教育科研应用。",
+        "en": "AI-Native applications for scientific computing, literature synthesis, interactive tutoring, and personal knowledge management."
       }
     }
   ]

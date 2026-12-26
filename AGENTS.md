@@ -1,17 +1,17 @@
 # AGENTS.md — KStore Monorepo Guidelines
 
-KStore (`git@github.com:kense-labs/kstore.git`) is the monorepo for AI-Native applications built for the **Kense OS Subsystem** (`KRun + KNix + KAP v1`), together with the KStack-styled web catalog (`web/`) and Pure-K local static server (`server/`).
+KStore (`git@github.com:kense-labs/kstore.git`) is the monorepo for AI-Native applications built for the **Kense OS Subsystem** (`KRun + KNix + KAP v1`), together with the KStack-styled web catalog (`web/`) and Pure-K static server (`server/`).
 
 ## Directory Layout
 
-- `categories.json` — Canonical category taxonomy (`office`, `games`, `tools`, `finance`, `dev`, `ai`, `data`, `security`).
-- `apps/<category>/<app-id>/` — Each AI-Native application package:
+- `categories.json` — Canonical 10-category taxonomy (`office`, `games`, `tools`, `finance`, `dev`, `ai`, `data`, `security`, `media`, `education`).
+- `apps/<category>/<app-id>/` — Real, production AI-Native application packages (no toy or placeholder apps):
   - `k.kcl` — Pure-K package descriptor (`toolchain { version = "0.9.3" }`, zero `vendor/`).
   - `src/main.k` — Pure-K implementation of `kense-os.kap.v1` JSONL control protocol with `requires`/`ensures` formal contracts.
-  - `package/manifest.json` — `kense-os.app.v2` manifest (`protocol: "kense-os.kap.v1"`).
+  - `package/manifest.json` — `kense-os.app.v2` manifest (`protocol: "kense-os.kap.v1"`, real Ed25519 publisher hex — all-zero placeholder keys are rejected).
   - `package/capabilities.json` — `kense-os.capabilities.v1` typed action descriptors and examples.
   - `package/features.json` — `kense-os.features.v1` UI-to-action-to-test traceability map.
-  - `package/permissions.json` — `kense-os.permissions.v1` explicit permission list (empty for offline query profile).
+  - `package/permissions.json` — `kense-os.permissions.v1` explicit permission list.
   - `package/schemas/*.json` — Local JSON Schema 2020-12 subset definitions.
   - `package/tests/conformance.json` — `kense-os.conformance.v1` executable test vectors.
   - `package/docs/user.md` & `package/docs/agent.md` — Human and AI Agent usage guides.

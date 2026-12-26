@@ -60,6 +60,7 @@ const CATEGORICAL_COLORS: Record<string, { bg: string; dot: string }> = {
   amber: { bg: "color-mix(in oklab, #F59E0B 16%, transparent)", dot: "#F59E0B" },
   teal: { bg: "color-mix(in oklab, #14B8A6 14%, transparent)", dot: "#14B8A6" },
   rose: { bg: "color-mix(in oklab, #F43F5E 14%, transparent)", dot: "#F43F5E" },
+  orange: { bg: "color-mix(in oklab, #F97316 15%, transparent)", dot: "#F97316" },
 };
 
 const STATUS_STYLES: Record<"success" | "warning" | "danger" | "neutral", { fg: string; bg: string; border: string; dot: string }> = {

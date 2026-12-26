@@ -1,16 +1,15 @@
+import { Link } from "react-router-dom";
 import { getCategoryById, type StoreApp } from "../data/catalog";
 import { useI18n } from "../i18n";
-import { CategoryIcon, PlayIcon } from "./Icons";
+import { CategoryIcon } from "./Icons";
 import { Badge, Button } from "./Primitives";
 
 export function AppTable({
   apps,
   onInspect,
-  onTry,
 }: {
   apps: StoreApp[];
   onInspect: (app: StoreApp) => void;
-  onTry: (app: StoreApp) => void;
 }) {
   const { t, pick } = useI18n();
 
@@ -21,7 +20,7 @@ export function AppTable({
           <tr>
             <th>{t("应用", "Application")}</th>
             <th>{t("分类", "Category")}</th>
-            <th>{t("子系统 / 生态", "Subsystem")}</th>
+            <th>{t("子系统", "Subsystem")}</th>
             <th>{t("KAP 动作", "KAP Actions")}</th>
             <th>{t("形式化契约", "Contracts")}</th>
             <th>{t("状态", "Status")}</th>
@@ -48,9 +47,7 @@ export function AppTable({
                     </div>
                   </button>
                 </td>
-                <td>
-                  {cat && <Badge color={cat.badgeColor}>{pick(cat.name)}</Badge>}
-                </td>
+                <td>{cat && <Badge color={cat.badgeColor}>{pick(cat.name)}</Badge>}</td>
                 <td className="text-xs text-fg-muted">{app.subsystem}</td>
                 <td>
                   <div className="flex flex-wrap gap-1">
@@ -71,12 +68,11 @@ export function AppTable({
                 </td>
                 <td>
                   <div className="flex justify-end gap-1.5">
-                    <Button size="xs" variant="secondary" onClick={() => onInspect(app)}>
-                      {t("详情", "Inspect")}
-                    </Button>
-                    <Button size="xs" variant="primary" onClick={() => onTry(app)}>
-                      <PlayIcon size={11} />
-                      <span>{t("试跑", "Try")}</span>
+                    <Link to={`/apps/${app.id}`} className="no-underline">
+                      <Button size="xs" variant="secondary">{t("详情页", "Page")}</Button>
+                    </Link>
+                    <Button size="xs" variant="primary" onClick={() => onInspect(app)}>
+                      {t("检视", "Inspect")}
                     </Button>
                   </div>
                 </td>

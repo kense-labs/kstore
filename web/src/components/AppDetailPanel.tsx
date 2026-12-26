@@ -2,7 +2,6 @@ import { useState } from "react";
 import { buildInstallCommands, getCategoryById, REPO_URL, type StoreApp } from "../data/catalog";
 import { useI18n } from "../i18n";
 import { ExternalIcon } from "./Icons";
-import { KapPlayground } from "./KapPlayground";
 import { Badge, CodeSnippet } from "./Primitives";
 
 export type DetailTabKey = "overview" | "actions" | "conformance" | "docs";
@@ -22,7 +21,7 @@ export function AppDetailPanel({
 
   const tabs: { key: DetailTabKey; label: string; count?: number }[] = [
     { key: "overview", label: t("概览与安装", "Overview") },
-    { key: "actions", label: t("KAP 能力与试跑", "Actions & Playground"), count: app.actions.length },
+    { key: "actions", label: t("KAP 能力与 Schema", "Actions & Schemas"), count: app.actions.length },
     { key: "conformance", label: t("一致性测试", "Conformance"), count: app.conformance.length },
     { key: "docs", label: t("用户与 Agent 指南", "User & Agent Docs") },
   ];
@@ -121,42 +120,38 @@ export function AppDetailPanel({
       )}
 
       {tab === "actions" && (
-        <div className="flex flex-col gap-4">
-          <KapPlayground app={app} />
-
-          <div className="flex flex-col gap-3">
-            <h3 className="m-0 text-sm font-semibold text-fg-default">
-              {t("已声明能力与 JSON Schema", "Declared Capabilities & JSON Schemas")}
-            </h3>
-            {app.actions.map((action) => (
-              <div
-                key={action.id}
-                className="flex flex-col gap-2.5 rounded-xl border border-border-subtle bg-surface-floating p-3.5"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <div className="font-mono text-sm font-semibold text-fg-default">{action.id}</div>
-                    <div className="text-xs text-fg-muted">{action.title}</div>
-                  </div>
-                  <div className="flex flex-wrap gap-1">
-                    <Badge color="gray" className="font-mono">{action.kind}</Badge>
-                    <Badge color="gray" className="font-mono">{action.execution}</Badge>
-                    <Badge color="emerald" className="font-mono">{action.idempotency}</Badge>
-                  </div>
+        <div className="flex flex-col gap-3">
+          <h3 className="m-0 text-sm font-semibold text-fg-default">
+            {t("已声明能力与 JSON Schema", "Declared Capabilities & JSON Schemas")}
+          </h3>
+          {app.actions.map((action) => (
+            <div
+              key={action.id}
+              className="flex flex-col gap-2.5 rounded-xl border border-border-subtle bg-surface-floating p-3.5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div className="font-mono text-sm font-semibold text-fg-default">{action.id}</div>
+                  <div className="text-xs text-fg-muted">{action.title}</div>
                 </div>
-                <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-                  <CodeSnippet
-                    label={`Input · ${action.input}`}
-                    code={JSON.stringify(app.schemas[action.input] ?? {}, null, 2)}
-                  />
-                  <CodeSnippet
-                    label={`Output · ${action.output}`}
-                    code={JSON.stringify(app.schemas[action.output] ?? {}, null, 2)}
-                  />
+                <div className="flex flex-wrap gap-1">
+                  <Badge color="gray" className="font-mono">{action.kind}</Badge>
+                  <Badge color="gray" className="font-mono">{action.execution}</Badge>
+                  <Badge color="emerald" className="font-mono">{action.idempotency}</Badge>
                 </div>
               </div>
-            ))}
-          </div>
+              <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+                <CodeSnippet
+                  label={`Input · ${action.input}`}
+                  code={JSON.stringify(app.schemas[action.input] ?? {}, null, 2)}
+                />
+                <CodeSnippet
+                  label={`Output · ${action.output}`}
+                  code={JSON.stringify(app.schemas[action.output] ?? {}, null, 2)}
+                />
+              </div>
+            </div>
+          ))}
         </div>
       )}
 

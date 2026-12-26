@@ -19,36 +19,35 @@
   English | <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-KStore is a monorepo holding AI-Native **Pure-K** applications built for the **Kense OS Subsystem** (`KRun + KNix + KAP v1`), paired with a KStack-styled web storefront (`web/`) and a Pure-K static server (`server/`).
+KStore is the monorepo for all real AI-Native applications built for the **Kense OS Subsystem** (`KRun + KNix + KAP v1`), paired with a KStack-styled web storefront (`web/`) and a Pure-K static server (`server/`).
 
-Every application in `apps/<category>/<app-id>/` ships:
-- Pure-K source (`src/main.k`) implementing the `kense-os.kap.v1` JSONL control handshake with native `requires`/`ensures` formal verification contracts (`k verify --solver builtin --stats`).
-- Complete KAP v1 package metadata (`manifest.json`, `capabilities.json`, `features.json`, `permissions.json`, closed JSON Schema 2020-12 definitions, `tests/conformance.json`, and `docs/{user,agent}.md`).
-- Bilingual `store.json` catalog metadata automatically compiled into the KStore storefront and machine-readable `catalog.json`.
+Applications live under `apps/<category>/<app-id>/` and are automatically validated and indexed into the website and `catalog.json` via `scripts/build-catalog.mjs`. No stub or placeholder applications are shipped in `apps/`.
 
 ## Application Categories
 
-| Category | Directory | Included Pure-K KAP v1 Applications |
+| Category | Directory | Scope |
 | :--- | :--- | :--- |
-| **Office (办公)** | `apps/office/` | [`brief-kit`](apps/office/brief-kit), [`sheet-calc`](apps/office/sheet-calc) |
-| **Games (游戏)** | `apps/games/` | [`chess-eval`](apps/games/chess-eval), [`dice-forge`](apps/games/dice-forge) |
-| **Tools (工具)** | `apps/tools/` | [`text-craft`](apps/tools/text-craft), [`cron-pulse`](apps/tools/cron-pulse) |
-| **Finance (金融)** | `apps/finance/` | [`ledger-math`](apps/finance/ledger-math), [`risk-gauge`](apps/finance/risk-gauge) |
-| **Developer (研发)** | `apps/dev/` | [`json-lens`](apps/dev/json-lens), [`semver-gate`](apps/dev/semver-gate) |
-| **AI & Agents (智能体)** | `apps/ai/` | [`prompt-lint`](apps/ai/prompt-lint), [`kap-probe`](apps/ai/kap-probe) |
-| **Data (数据)** | `apps/data/` | [`csv-pulse`](apps/data/csv-pulse), [`stats-kit`](apps/data/stats-kit) |
-| **Security (安全)** | `apps/security/` | [`digest-seal`](apps/security/digest-seal), [`cidr-guard`](apps/security/cidr-guard) |
+| **Office (办公)** | `apps/office/` | Documents, spreadsheets, presentations & collaborative workflows |
+| **Games (游戏)** | `apps/games/` | Interactive games, strategy engines, tabletop rules & simulations |
+| **Tools (工具)** | `apps/tools/` | File conversion, encoding, scheduling & workspace utilities |
+| **Finance (金融)** | `apps/finance/` | Accounting, market research, quantitative analysis & risk management |
+| **Developer (研发)** | `apps/dev/` | Code analysis, protocol debugging, dependency & release tooling |
+| **AI & Agents (智能体)** | `apps/ai/` | Multi-agent orchestration, prompt tooling, retrieval & evaluations |
+| **Data (数据)** | `apps/data/` | Offline data profiling, ETL pipelines, statistics & analytics |
+| **Security (安全)** | `apps/security/` | Cryptographic verification, access policy audit & compliance |
+| **Media (媒体)** | `apps/media/` | Image, audio, video, vector design & multimodal creation |
+| **Education (教育)** | `apps/education/` | Scientific computing, literature research & interactive learning |
 
 ## Quick Start
 
 ```sh
-# 1. Regenerate & validate catalog from apps/*/*
+# 1. Scan apps/*/* and generate/check catalog.json
 make catalog
 
-# 2. Run k verify, compile all 16 Pure-K apps, and execute real KAP v1 conformance tests
+# 2. Verify all Pure-K KAP v1 applications under apps/ (k verify + conformance)
 make verify-apps
 
-# 3. Install web dependencies and run tests + production build
+# 3. Install web dependencies, run tests and production build
 make web-install
 make web-test
 make web-build
@@ -57,7 +56,7 @@ make web-build
 make serve
 ```
 
-Run the entire verification gate (`catalog`, `verify-apps`, `verify-server`, `web-test`, `web-build`):
+Run the full verification gate:
 
 ```sh
 make check

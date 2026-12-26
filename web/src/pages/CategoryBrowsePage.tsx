@@ -2,10 +2,10 @@ import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { AppCard } from "../components/AppCard";
 import { AppDetailDrawer } from "../components/AppDetailDrawer";
-import type { DetailTabKey } from "../components/AppDetailPanel";
 import { AppTable } from "../components/AppTable";
-import { GridIcon, ListIcon, SearchIcon } from "../components/Icons";
+import { CategoryIcon, GridIcon, ListIcon, SearchIcon } from "../components/Icons";
 import { Badge, Button, PageHeader } from "../components/Primitives";
+import { QuickStartEmpty } from "../components/QuickStartEmpty";
 import { catalog, filterApps, getCategoryById, type StoreApp } from "../data/catalog";
 import { useI18n } from "../i18n";
 
@@ -15,7 +15,7 @@ export function CategoryBrowsePage({ featuredOnly = false }: { featuredOnly?: bo
   const { t, pick } = useI18n();
   const [query, setQuery] = useState("");
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
-  const [drawer, setDrawer] = useState<{ app: StoreApp; tab: DetailTabKey } | null>(null);
+  const [selectedApp, setSelectedApp] = useState<StoreApp | null>(null);
 
   const activeCategory = categoryId ? getCategoryById(categoryId) : undefined;
   const apps = useMemo(
@@ -31,19 +31,19 @@ export function CategoryBrowsePage({ featuredOnly = false }: { featuredOnly?: bo
   const title = activeCategory
     ? pick(activeCategory.name)
     : featuredOnly
-      ? t("官方精选应用", "Featured Applications")
-      : t("全部 AI Native 应用", "All AI-Native Applications");
+      ? t("官方精选", "Featured Applications")
+      : t("全部应用", "All Applications");
 
   const description = activeCategory
     ? pick(activeCategory.description)
     : featuredOnly
       ? t(
-          "覆盖 8 大核心分类的官方代表应用，均内置原生形式化验证契约与完整 KAP v1 一致性测试。",
-          "Representative apps across all 8 categories, each shipping Pure-K formal proofs and KAP v1 conformance vectors.",
+          "已通过完整 KAP v1 准入验证并标记为精选的 Kense OS 子系统 AI Native 应用。",
+          "Featured Kense OS Subsystem AI-Native applications that have passed full KAP v1 admission.",
         )
       : t(
-          "按分类、关键词或 KAP 动作 ID 检索所有 Kense OS 子系统应用，支持卡片与表格视图切换。",
-          "Filter Kense OS Subsystem applications by category, keyword, or KAP action ID in card or table view.",
+          "按分类、关键词或 KAP 动作 ID 检索 Monorepo 中已收录的 Kense OS 子系统应用。",
+          "Browse and filter published Kense OS Subsystem applications across all categories.",
         );
 
   const breadcrumbs = activeCategory
@@ -53,6 +53,9 @@ export function CategoryBrowsePage({ featuredOnly = false }: { featuredOnly?: bo
         <span key="cur">{pick(activeCategory.name)}</span>,
       ]
     : undefined;
+
+  const submitHref = activeCategory ? `/submit?category=${activeCategory.id}` : "/submit";
+  const hasSearch = query.trim().length > 0;
 
   return (
     <div className="flex flex-col gap-4">
@@ -68,9 +71,9 @@ export function CategoryBrowsePage({ featuredOnly = false }: { featuredOnly?: bo
         description={description}
         breadcrumbs={breadcrumbs}
         extra={
-          <Link to="/submit" className="no-underline">
+          <Link to={submitHref} className="no-underline">
             <Button size="sm" variant="primary">
-              {t("提交新应用", "Submit App")}
+              {t("提交应用", "Submit App")}
             </Button>
           </Link>
         }
@@ -133,48 +136,64 @@ export function CategoryBrowsePage({ featuredOnly = false }: { featuredOnly?: bo
       />
 
       {apps.length === 0 ? (
-        <div className="flex min-h-[200px] flex-col items-center justify-center gap-2 rounded-xl border border-border-subtle bg-surface-base p-8 text-center">
-          <div className="text-sm font-semibold text-fg-default">
-            {t("未找到符合条件的应用", "No matching applications")}
+        hasSearch ? (
+          <div className="flex min-h-[200px] flex-col items-center justify-center gap-2 rounded-xl border border-border-subtle bg-surface-base p-8 text-center">
+            <div className="text-sm font-semibold text-fg-default">
+              {t("未找到匹配的应用", "No matching applications")}
+            </div>
+            <div className="text-xs text-fg-subtle">
+              {t("尝试清空搜索关键词或切换到其他分类。", "Clear the search query or switch categories.")}
+            </div>
+            <Button size="sm" variant="secondary" onClick={() => setQuery("")}>
+              {t("清空搜索", "Clear search")}
+            </Button>
           </div>
-          <div className="text-xs text-fg-subtle">
-            {t("尝试清空搜索关键词或切换到全部分类查看。", "Clear the search query or switch back to all categories.")}
-          </div>
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={() => {
-              setQuery("");
-              if (activeCategory) navigate("/apps");
-            }}
-          >
-            {t("重置筛选", "Reset filters")}
-          </Button>
-        </div>
+        ) : (
+          <QuickStartEmpty
+            icon={activeCategory ? <CategoryIcon name={activeCategory.icon} size={20} /> : <GridIcon size={20} />}
+            title={
+              activeCategory
+                ? t(`「${pick(activeCategory.name)}」分类暂无已上架应用`, `No published apps in ${pick(activeCategory.name)} yet`)
+                : t("暂无已上架应用", "No published applications yet")
+            }
+            description={
+              activeCategory
+                ? t(
+                    `将符合 KAP v1 与原生形式化验证的纯 K 应用提交至 apps/${activeCategory.id}/<app-id>/ 即可在此分类展示。`,
+                    `Submit a verified Pure-K KAP v1 application under apps/${activeCategory.id}/<app-id>/ to publish it in this category.`,
+                  )
+                : t(
+                    "向 apps/<category>/<app-id>/ 提交通过 KAP v1 与形式化验证的真实应用后，将自动出现在目录中。",
+                    "Add a verified Pure-K KAP v1 application under apps/<category>/<app-id>/ to publish it here.",
+                  )
+            }
+            actions={
+              <>
+                <Link to={submitHref} className="no-underline">
+                  <Button size="sm" variant="primary">
+                    {activeCategory
+                      ? t(`向「${pick(activeCategory.name)}」提交应用`, `Submit to ${pick(activeCategory.name)}`)
+                      : t("提交首个应用", "Submit Application")}
+                  </Button>
+                </Link>
+                <Link to="/protocol" className="no-underline">
+                  <Button size="sm" variant="secondary">{t("查看 KAP v1 规范", "KAP v1 Spec")}</Button>
+                </Link>
+              </>
+            }
+          />
+        )
       ) : viewMode === "cards" ? (
         <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3">
           {apps.map((app) => (
-            <AppCard
-              key={app.id}
-              app={app}
-              onInspect={(a) => setDrawer({ app: a, tab: "overview" })}
-              onTry={(a) => setDrawer({ app: a, tab: "actions" })}
-            />
+            <AppCard key={app.id} app={app} onInspect={(a) => setSelectedApp(a)} />
           ))}
         </div>
       ) : (
-        <AppTable
-          apps={apps}
-          onInspect={(a) => setDrawer({ app: a, tab: "overview" })}
-          onTry={(a) => setDrawer({ app: a, tab: "actions" })}
-        />
+        <AppTable apps={apps} onInspect={(a) => setSelectedApp(a)} />
       )}
 
-      <AppDetailDrawer
-        app={drawer?.app ?? null}
-        initialTab={drawer?.tab ?? "overview"}
-        onClose={() => setDrawer(null)}
-      />
+      <AppDetailDrawer app={selectedApp} onClose={() => setSelectedApp(null)} />
     </div>
   );
 }

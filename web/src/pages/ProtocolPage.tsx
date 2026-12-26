@@ -67,15 +67,15 @@ export function ProtocolPage() {
           </h3>
           <CodeSnippet
             label="apps/<category>/<app-id>/"
-            code={`apps/finance/ledger-math/
+            code={`apps/<category>/<app-id>/
 ├── k.kcl                           # Pure-K 0.9.3 package (zero vendor/)
 ├── store.json                      # KStore catalog metadata (zh/en)
 ├── src/main.k                      # Pure-K KAP v1 binary + requires/ensures proofs
 └── package/
-    ├── manifest.json               # kense-os.app.v2 + kense-os.kap.v1
+    ├── manifest.json               # kense-os.app.v2 + kense-os.kap.v1 + Ed25519 publisher
     ├── capabilities.json           # Typed actions, errors & examples
     ├── features.json               # UI-to-action-to-test traceability
-    ├── permissions.json            # Empty permissions (offline query profile)
+    ├── permissions.json            # Explicit permissions declaration
     ├── schemas/*.json              # Closed JSON Schema 2020-12 subset
     ├── tests/conformance.json      # Executable conformance vectors
     └── docs/{user.md,agent.md}     # Human & AI Agent guides`}

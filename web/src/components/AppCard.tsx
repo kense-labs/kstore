@@ -1,17 +1,15 @@
 import { Link } from "react-router-dom";
 import { buildInstallCommands, getCategoryById, type StoreApp } from "../data/catalog";
 import { useI18n } from "../i18n";
-import { CategoryIcon, PlayIcon } from "./Icons";
+import { CategoryIcon } from "./Icons";
 import { Badge, Button, CodeSnippet } from "./Primitives";
 
 export function AppCard({
   app,
   onInspect,
-  onTry,
 }: {
   app: StoreApp;
   onInspect: (app: StoreApp) => void;
-  onTry: (app: StoreApp) => void;
 }) {
   const { t, pick } = useI18n();
   const category = getCategoryById(app.category);
@@ -48,11 +46,7 @@ export function AppCard({
         </p>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          {category && (
-            <Badge color={category.badgeColor}>
-              {pick(category.name)}
-            </Badge>
-          )}
+          {category && <Badge color={category.badgeColor}>{pick(category.name)}</Badge>}
           <Badge color="gray" className="font-mono">
             {app.actions.length} {t("动作", app.actions.length > 1 ? "actions" : "action")}
           </Badge>
@@ -64,24 +58,18 @@ export function AppCard({
           </Badge>
         </div>
 
-        <CodeSnippet code={cmds.invoke} compact />
+        <CodeSnippet code={cmds.install} compact />
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-1.5 border-t border-border-subtle pt-2.5">
-        <div className="flex items-center gap-1.5">
-          <Button size="xs" variant="secondary" onClick={() => onInspect(app)}>
-            {t("查看详情", "Inspect")}
-          </Button>
-          <Link
-            to={`/apps/${app.id}`}
-            className="inline-flex h-6 items-center rounded-[6px] px-2 text-xs font-medium text-fg-muted no-underline transition-colors hover:bg-hover hover:text-fg-default"
-          >
-            {t("独立页", "Page")}
-          </Link>
-        </div>
-        <Button size="xs" variant="primary" onClick={() => onTry(app)}>
-          <PlayIcon size={11} strokeWidth={1.8} />
-          <span>{t("KAP 试跑", "Try KAP")}</span>
+        <Link
+          to={`/apps/${app.id}`}
+          className="inline-flex h-6 items-center rounded-[6px] px-2 text-xs font-medium text-fg-muted no-underline transition-colors hover:bg-hover hover:text-fg-default"
+        >
+          {t("详情页", "Full Page")}
+        </Link>
+        <Button size="xs" variant="primary" onClick={() => onInspect(app)}>
+          {t("查看能力与安装", "Inspect")}
         </Button>
       </div>
     </article>

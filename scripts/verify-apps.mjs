@@ -3,9 +3,7 @@
  * End-to-end verification of every Pure-K KAP v1 application in apps/<category>/<id>/:
  *   1. Native formal verification: `k verify src/main.k --solver builtin --stats`
  *   2. Native compilation: `k build src/main.k -o build/apps/<id>`
- *   3. Real KAP v1 JSONL protocol execution (kap.hello -> kap.describe -> kap.health ->
- *      kap.state -> kap.events -> kap.validate -> kap.invoke -> kap.shutdown) for every
- *      conformance vector in package/tests/conformance.json.
+ *   3. Real KAP v1 JSONL protocol execution for every conformance vector in package/tests/conformance.json.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -14,8 +12,6 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
-const outDir = path.join(rootDir, "build/apps");
-fs.mkdirSync(outDir, { recursive: true });
 
 function deepEqual(a, b) {
   if (a === b) return true;
@@ -101,16 +97,26 @@ function main() {
   const filterArg = process.argv[2];
   const appsRoot = path.join(rootDir, "apps");
   const appPaths = [];
-  for (const cat of fs.readdirSync(appsRoot).sort()) {
-    const catDir = path.join(appsRoot, cat);
-    if (!fs.statSync(catDir).isDirectory()) continue;
-    for (const app of fs.readdirSync(catDir).sort()) {
-      const appDir = path.join(catDir, app);
-      if (!fs.statSync(appDir).isDirectory()) continue;
-      if (filterArg && app !== filterArg && `${cat}/${app}` !== filterArg) continue;
-      appPaths.push(appDir);
+  if (fs.existsSync(appsRoot)) {
+    for (const cat of fs.readdirSync(appsRoot).sort()) {
+      const catDir = path.join(appsRoot, cat);
+      if (!fs.statSync(catDir).isDirectory()) continue;
+      for (const app of fs.readdirSync(catDir).sort()) {
+        const appDir = path.join(catDir, app);
+        if (!fs.statSync(appDir).isDirectory()) continue;
+        if (filterArg && app !== filterArg && `${cat}/${app}` !== filterArg) continue;
+        appPaths.push(appDir);
+      }
     }
   }
+
+  if (appPaths.length === 0) {
+    console.log("No applications registered under apps/ yet; app verification skipped.");
+    return;
+  }
+
+  const outDir = path.join(rootDir, "build/apps");
+  fs.mkdirSync(outDir, { recursive: true });
 
   let totalProved = 0;
   let totalSmt = 0;
@@ -124,7 +130,6 @@ function main() {
     const conformance = JSON.parse(fs.readFileSync(path.join(appDir, "package/tests/conformance.json"), "utf8"));
     const binPath = path.join(outDir, manifest.id);
 
-    // 1. Formal verification
     const verifyOut = execFileSync("k", ["verify", src, "--solver", "builtin", "--stats"], {
       cwd: rootDir,
       encoding: "utf8",
@@ -145,10 +150,8 @@ function main() {
     totalProved += proved;
     totalSmt += smt;
 
-    // 2. Native build
     execFileSync("k", ["build", src, "-o", binPath], { cwd: rootDir, stdio: "pipe" });
 
-    // 3. Conformance execution
     for (const tc of conformance.cases) {
       runKapCase(binPath, manifest, capabilities, tc);
       totalCases += 1;

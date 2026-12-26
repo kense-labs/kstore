@@ -131,6 +131,10 @@ export function CategoryIcon({ name, size = 16, strokeWidth = 1.5, className }: 
     case "shield-check":
     case "network":
       return <Svg {...p}><path d="M12 3 4 6v6c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V6l-8-3Z" /><path d="m9 12 2 2 4-4" /></Svg>;
+    case "media":
+      return <Svg {...p}><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="m21 16-5-5-4 4-2-2-5 5" /></Svg>;
+    case "education":
+      return <Svg {...p}><path d="M22 10 12 5 2 10l10 5 10-5Z" /><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" /></Svg>;
     default:
       return <GridIcon {...p} />;
   }

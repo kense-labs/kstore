@@ -12,15 +12,16 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const checkOnly = process.argv.includes("--check");
+const allowUnsigned = process.argv.includes("--allow-unsigned");
 
 const KAP_ID_RE = /^[a-z0-9][a-z0-9-]{0,23}$/;
 const SEMVER_RE = /^(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})$/;
 const ACTION_ID_RE = /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/;
 const HEX64_RE = /^[0-9a-f]{64}$/;
+const ZERO_HEX64 = "0".repeat(64);
 
 function readJson(filePath) {
-  const raw = fs.readFileSync(filePath, "utf8");
-  return JSON.parse(raw);
+  return JSON.parse(fs.readFileSync(filePath, "utf8"));
 }
 
 function readText(filePath) {
@@ -47,166 +48,167 @@ function main() {
   const categoryMap = new Map(categoriesDoc.categories.map((c) => [c.id, c]));
 
   const appsRoot = path.join(rootDir, "apps");
-  if (!fs.existsSync(appsRoot)) {
-    throw new Error("Missing apps/ directory");
-  }
-
   const apps = [];
   const seenIds = new Set();
   const errors = [];
 
-  const categoryDirs = fs
-    .readdirSync(appsRoot, { withFileTypes: true })
-    .filter((d) => d.isDirectory())
-    .map((d) => d.name)
-    .sort();
-
-  for (const catDir of categoryDirs) {
-    if (!categoryMap.has(catDir)) {
-      errors.push(`Unknown category directory: apps/${catDir}`);
-      continue;
-    }
-    const catPath = path.join(appsRoot, catDir);
-    const appDirs = fs
-      .readdirSync(catPath, { withFileTypes: true })
+  if (fs.existsSync(appsRoot)) {
+    const categoryDirs = fs
+      .readdirSync(appsRoot, { withFileTypes: true })
       .filter((d) => d.isDirectory())
       .map((d) => d.name)
       .sort();
 
-    for (const appDir of appDirs) {
-      const appPath = path.join(catPath, appDir);
-      const relPath = `apps/${catDir}/${appDir}`;
-      const pkgDir = path.join(appPath, "package");
-
-      const requiredFiles = [
-        "k.kcl",
-        "store.json",
-        "src/main.k",
-        "package/manifest.json",
-        "package/capabilities.json",
-        "package/features.json",
-        "package/permissions.json",
-        "package/tests/conformance.json",
-        "package/docs/user.md",
-        "package/docs/agent.md",
-      ];
-      let missing = false;
-      for (const req of requiredFiles) {
-        if (!fs.existsSync(path.join(appPath, req))) {
-          errors.push(`${relPath}: missing required file ${req}`);
-          missing = true;
-        }
+    for (const catDir of categoryDirs) {
+      if (!categoryMap.has(catDir)) {
+        errors.push(`Unknown category directory: apps/${catDir}`);
+        continue;
       }
-      if (missing) continue;
+      const catPath = path.join(appsRoot, catDir);
+      const appDirs = fs
+        .readdirSync(catPath, { withFileTypes: true })
+        .filter((d) => d.isDirectory())
+        .map((d) => d.name)
+        .sort();
 
-      const storeMeta = readJson(path.join(appPath, "store.json"));
-      const manifest = readJson(path.join(pkgDir, "manifest.json"));
-      const capabilities = readJson(path.join(pkgDir, "capabilities.json"));
-      const features = readJson(path.join(pkgDir, "features.json"));
-      const permissions = readJson(path.join(pkgDir, "permissions.json"));
-      const conformance = readJson(path.join(pkgDir, "tests/conformance.json"));
-      const userDoc = readText(path.join(pkgDir, "docs/user.md")).trim();
-      const agentDoc = readText(path.join(pkgDir, "docs/agent.md")).trim();
-      const kSource = readText(path.join(appPath, "src/main.k"));
+      for (const appDir of appDirs) {
+        const appPath = path.join(catPath, appDir);
+        const relPath = `apps/${catDir}/${appDir}`;
+        const pkgDir = path.join(appPath, "package");
 
-      // Validate KAP v1 structural invariants (KAP-01 .. KAP-10)
-      if (manifest.schema !== "kense-os.app.v2") errors.push(`${relPath}: manifest.schema must be kense-os.app.v2`);
-      if (manifest.protocol !== "kense-os.kap.v1") errors.push(`${relPath}: manifest.protocol must be kense-os.kap.v1`);
-      if (!KAP_ID_RE.test(manifest.id || "")) errors.push(`${relPath}: invalid KAP id "${manifest.id}"`);
-      if (manifest.id !== appDir) errors.push(`${relPath}: directory name "${appDir}" must match manifest.id "${manifest.id}"`);
-      if (seenIds.has(manifest.id)) errors.push(`${relPath}: duplicate app id "${manifest.id}"`);
-      seenIds.add(manifest.id);
-
-      if (!SEMVER_RE.test(manifest.version || "")) errors.push(`${relPath}: invalid version "${manifest.version}"`);
-      if (!HEX64_RE.test(manifest.publisher || "")) errors.push(`${relPath}: invalid publisher hex`);
-      if (storeMeta.category !== catDir) errors.push(`${relPath}: store.json category "${storeMeta.category}" != dir "${catDir}"`);
-      if (capabilities.schema !== "kense-os.capabilities.v1" || !Array.isArray(capabilities.actions) || capabilities.actions.length === 0) {
-        errors.push(`${relPath}: capabilities.json must declare >= 1 action`);
-      }
-      if (features.schema !== "kense-os.features.v1" || !Array.isArray(features.features) || features.features.length === 0) {
-        errors.push(`${relPath}: features.json must declare >= 1 feature`);
-      }
-      if (permissions.schema !== "kense-os.permissions.v1" || !Array.isArray(permissions.permissions)) {
-        errors.push(`${relPath}: invalid permissions.json`);
-      }
-      if (conformance.schema !== "kense-os.conformance.v1" || !Array.isArray(conformance.cases) || conformance.cases.length === 0) {
-        errors.push(`${relPath}: conformance.json must declare >= 1 case`);
-      }
-
-      const actionIds = new Set();
-      const schemas = {};
-      for (const action of capabilities.actions || []) {
-        if (!ACTION_ID_RE.test(action.id || "")) errors.push(`${relPath}: invalid action id "${action.id}"`);
-        actionIds.add(action.id);
-        for (const schemaKey of [action.input, action.output]) {
-          const schemaPath = path.join(pkgDir, schemaKey);
-          if (!fs.existsSync(schemaPath)) {
-            errors.push(`${relPath}: missing referenced schema ${schemaKey}`);
-          } else if (!schemas[schemaKey]) {
-            schemas[schemaKey] = readJson(schemaPath);
+        const requiredFiles = [
+          "k.kcl",
+          "store.json",
+          "src/main.k",
+          "package/manifest.json",
+          "package/capabilities.json",
+          "package/features.json",
+          "package/permissions.json",
+          "package/tests/conformance.json",
+          "package/docs/user.md",
+          "package/docs/agent.md",
+        ];
+        let missing = false;
+        for (const req of requiredFiles) {
+          if (!fs.existsSync(path.join(appPath, req))) {
+            errors.push(`${relPath}: missing required file ${req}`);
+            missing = true;
           }
         }
-      }
+        if (missing) continue;
 
-      const testIds = new Set((conformance.cases || []).map((c) => c.id));
-      const coveredActions = new Set();
-      for (const c of conformance.cases || []) {
-        if (!actionIds.has(c.action)) errors.push(`${relPath}: conformance case "${c.id}" references unknown action "${c.action}"`);
-        coveredActions.add(c.action);
-      }
-      for (const aid of actionIds) {
-        if (!coveredActions.has(aid)) errors.push(`${relPath}: orphan action "${aid}" has no conformance case`);
-      }
-      for (const feat of features.features || []) {
-        for (const aid of feat.actions || []) {
-          if (!actionIds.has(aid)) errors.push(`${relPath}: feature "${feat.id}" references unknown action "${aid}"`);
+        const storeMeta = readJson(path.join(appPath, "store.json"));
+        const manifest = readJson(path.join(pkgDir, "manifest.json"));
+        const capabilities = readJson(path.join(pkgDir, "capabilities.json"));
+        const features = readJson(path.join(pkgDir, "features.json"));
+        const permissions = readJson(path.join(pkgDir, "permissions.json"));
+        const conformance = readJson(path.join(pkgDir, "tests/conformance.json"));
+        const userDoc = readText(path.join(pkgDir, "docs/user.md")).trim();
+        const agentDoc = readText(path.join(pkgDir, "docs/agent.md")).trim();
+        const kSource = readText(path.join(appPath, "src/main.k"));
+
+        if (manifest.schema !== "kense-os.app.v2") errors.push(`${relPath}: manifest.schema must be kense-os.app.v2`);
+        if (manifest.protocol !== "kense-os.kap.v1") errors.push(`${relPath}: manifest.protocol must be kense-os.kap.v1`);
+        if (!KAP_ID_RE.test(manifest.id || "")) errors.push(`${relPath}: invalid KAP id "${manifest.id}"`);
+        if (manifest.id !== appDir) errors.push(`${relPath}: directory name "${appDir}" must match manifest.id "${manifest.id}"`);
+        if (seenIds.has(manifest.id)) errors.push(`${relPath}: duplicate app id "${manifest.id}"`);
+        seenIds.add(manifest.id);
+
+        if (!SEMVER_RE.test(manifest.version || "")) errors.push(`${relPath}: invalid version "${manifest.version}"`);
+        if (!HEX64_RE.test(manifest.publisher || "")) {
+          errors.push(`${relPath}: invalid publisher hex`);
+        } else if (!allowUnsigned && manifest.publisher === ZERO_HEX64) {
+          errors.push(`${relPath}: placeholder all-zero publisher key is not allowed`);
         }
-        for (const tid of feat.tests || []) {
-          if (!testIds.has(tid)) errors.push(`${relPath}: feature "${feat.id}" references unknown test "${tid}"`);
+        if (storeMeta.category !== catDir) errors.push(`${relPath}: store.json category "${storeMeta.category}" != dir "${catDir}"`);
+        if (capabilities.schema !== "kense-os.capabilities.v1" || !Array.isArray(capabilities.actions) || capabilities.actions.length === 0) {
+          errors.push(`${relPath}: capabilities.json must declare >= 1 action`);
         }
-      }
+        if (features.schema !== "kense-os.features.v1" || !Array.isArray(features.features) || features.features.length === 0) {
+          errors.push(`${relPath}: features.json must declare >= 1 feature`);
+        }
+        if (permissions.schema !== "kense-os.permissions.v1" || !Array.isArray(permissions.permissions)) {
+          errors.push(`${relPath}: invalid permissions.json`);
+        }
+        if (conformance.schema !== "kense-os.conformance.v1" || !Array.isArray(conformance.cases) || conformance.cases.length === 0) {
+          errors.push(`${relPath}: conformance.json must declare >= 1 case`);
+        }
 
-      const contracts = countFormalContracts(kSource);
-      if (contracts.total === 0) {
-        errors.push(`${relPath}: src/main.k must include at least one formal requires/ensures contract`);
-      }
+        const actionIds = new Set();
+        const schemas = {};
+        for (const action of capabilities.actions || []) {
+          if (!ACTION_ID_RE.test(action.id || "")) errors.push(`${relPath}: invalid action id "${action.id}"`);
+          actionIds.add(action.id);
+          for (const schemaKey of [action.input, action.output]) {
+            const schemaPath = path.join(pkgDir, schemaKey);
+            if (!fs.existsSync(schemaPath)) {
+              errors.push(`${relPath}: missing referenced schema ${schemaKey}`);
+            } else if (!schemas[schemaKey]) {
+              schemas[schemaKey] = readJson(schemaPath);
+            }
+          }
+        }
 
-      apps.push({
-        id: manifest.id,
-        version: manifest.version,
-        category: catDir,
-        path: relPath,
-        sourcePath: `${relPath}/src/main.k`,
-        name: storeMeta.name,
-        tagline: storeMeta.tagline,
-        description: storeMeta.description,
-        icon: storeMeta.icon || categoryMap.get(catDir).icon,
-        featured: Boolean(storeMeta.featured),
-        subsystem: storeMeta.subsystem || "Kense OS Subsystem",
-        tags: Array.isArray(storeMeta.tags) ? storeMeta.tags : [],
-        maintainer: storeMeta.maintainer || "kense-labs",
-        license: storeMeta.license || "Apache-2.0",
-        status: storeMeta.status || "verified",
-        runtime: {
-          schema: manifest.schema,
-          protocol: manifest.protocol,
-          entry: manifest.entry,
-          surface: manifest.surface,
-          network: manifest.network,
-          permissions: permissions.permissions,
-          language: "Pure-K 0.9.3",
-          loc: kSource.split("\n").length,
-          contracts,
-        },
-        actions: capabilities.actions,
-        features: features.features,
-        schemas,
-        conformance: conformance.cases,
-        docs: {
-          user: userDoc,
-          agent: agentDoc,
-        },
-      });
+        const testIds = new Set((conformance.cases || []).map((c) => c.id));
+        const coveredActions = new Set();
+        for (const c of conformance.cases || []) {
+          if (!actionIds.has(c.action)) errors.push(`${relPath}: conformance case "${c.id}" references unknown action "${c.action}"`);
+          coveredActions.add(c.action);
+        }
+        for (const aid of actionIds) {
+          if (!coveredActions.has(aid)) errors.push(`${relPath}: orphan action "${aid}" has no conformance case`);
+        }
+        for (const feat of features.features || []) {
+          for (const aid of feat.actions || []) {
+            if (!actionIds.has(aid)) errors.push(`${relPath}: feature "${feat.id}" references unknown action "${aid}"`);
+          }
+          for (const tid of feat.tests || []) {
+            if (!testIds.has(tid)) errors.push(`${relPath}: feature "${feat.id}" references unknown test "${tid}"`);
+          }
+        }
+
+        const contracts = countFormalContracts(kSource);
+        if (contracts.total === 0) {
+          errors.push(`${relPath}: src/main.k must include at least one formal requires/ensures contract`);
+        }
+
+        apps.push({
+          id: manifest.id,
+          version: manifest.version,
+          category: catDir,
+          path: relPath,
+          sourcePath: `${relPath}/src/main.k`,
+          name: storeMeta.name,
+          tagline: storeMeta.tagline,
+          description: storeMeta.description,
+          icon: storeMeta.icon || categoryMap.get(catDir).icon,
+          featured: Boolean(storeMeta.featured),
+          subsystem: storeMeta.subsystem || "Kense OS Subsystem",
+          tags: Array.isArray(storeMeta.tags) ? storeMeta.tags : [],
+          maintainer: storeMeta.maintainer || "kense-labs",
+          license: storeMeta.license || "Apache-2.0",
+          status: storeMeta.status || "verified",
+          runtime: {
+            schema: manifest.schema,
+            protocol: manifest.protocol,
+            entry: manifest.entry,
+            surface: manifest.surface,
+            network: manifest.network,
+            permissions: permissions.permissions,
+            language: "Pure-K 0.9.3",
+            loc: kSource.split("\n").length,
+            contracts,
+          },
+          actions: capabilities.actions,
+          features: features.features,
+          schemas,
+          conformance: conformance.cases,
+          docs: {
+            user: userDoc,
+            agent: agentDoc,
+          },
+        });
+      }
     }
   }
 
@@ -216,7 +218,6 @@ function main() {
     process.exit(1);
   }
 
-  // Sort deterministically: featured first, then category order, then app id.
   const catOrder = new Map(categoriesDoc.categories.map((c, idx) => [c.id, idx]));
   apps.sort((a, b) => {
     const ca = catOrder.get(a.category) ?? 99;
