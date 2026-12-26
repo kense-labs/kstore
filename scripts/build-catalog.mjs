@@ -19,6 +19,50 @@ const SEMVER_RE = /^(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8}
 const ACTION_ID_RE = /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/;
 const HEX64_RE = /^[0-9a-f]{64}$/;
 const ZERO_HEX64 = "0".repeat(64);
+export const ICON_MAX_BYTES = 16384;
+export const CANONICAL_ICONS = new Set([
+  "briefcase", "file-text", "table",
+  "gamepad", "chess", "dice",
+  "wrench", "clock", "type",
+  "finance", "landmark", "trending-up",
+  "code", "braces", "git-branch",
+  "sparkles", "cpu",
+  "chart", "database", "bar-chart",
+  "shield", "shield-check", "network",
+  "media", "education",
+]);
+
+const UNSAFE_SVG_PATTERNS = [
+  [/<script\b/i, "ICON-05: <script> is forbidden in app icons"],
+  [/<foreignObject\b/i, "ICON-05: <foreignObject> is forbidden in app icons"],
+  [/<(?:iframe|object|embed|style|animate|animateTransform|set)\b/i, "ICON-05: active/embedded SVG elements are forbidden"],
+  [/\bon[a-z]+\s*=/i, "ICON-05: inline event handlers (on*) are forbidden"],
+  [/javascript:/i, "ICON-05: javascript: URLs are forbidden"],
+  [/data\s*:\s*text\/html/i, "ICON-05: HTML data URLs are forbidden"],
+  [/@import\b|https?:\/\//i, "ICON-05: external network references are forbidden in offline icons"],
+];
+
+export function validateIconSvg(svgText) {
+  const errs = [];
+  if (typeof svgText !== "string" || svgText.trim().length === 0) {
+    return ["ICON-01: icon.svg must be non-empty UTF-8 SVG"];
+  }
+  const bytes = Buffer.byteLength(svgText, "utf8");
+  if (bytes > ICON_MAX_BYTES) {
+    errs.push(`ICON-01: icon.svg exceeds 16 KiB (${bytes} bytes > ${ICON_MAX_BYTES})`);
+  }
+  const trimmed = svgText.trim();
+  if (!/^<svg\b/i.test(trimmed) || !/<\/svg>\s*$/i.test(trimmed)) {
+    errs.push("ICON-01: icon.svg must have a single <svg>...</svg> root");
+  }
+  if (!/\bviewBox\s*=\s*["']0\s+0\s+64\s+64["']/.test(trimmed)) {
+    errs.push('ICON-02: icon.svg must declare viewBox="0 0 64 64"');
+  }
+  for (const [re, msg] of UNSAFE_SVG_PATTERNS) {
+    if (re.test(trimmed)) errs.push(msg);
+  }
+  return errs;
+}
 
 function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
@@ -172,6 +216,30 @@ function main() {
           errors.push(`${relPath}: src/main.k must include at least one formal requires/ensures contract`);
         }
 
+        // ICON-01..06: Validate custom package/assets/icon.svg or canonical icon key
+        const rawIcon = typeof storeMeta.icon === "string" ? storeMeta.icon.trim() : "";
+        const defaultSvgPath = path.join(appPath, "package/assets/icon.svg");
+        let resolvedIcon = rawIcon || categoryMap.get(catDir).icon;
+        let iconSvg;
+        if (rawIcon.endsWith(".svg") || (!rawIcon && fs.existsSync(defaultSvgPath))) {
+          const iconRel = rawIcon || "package/assets/icon.svg";
+          if (iconRel !== "package/assets/icon.svg") {
+            errors.push(`${relPath}: ICON-01 custom icon path must be "package/assets/icon.svg", got "${iconRel}"`);
+          } else if (!fs.existsSync(defaultSvgPath)) {
+            errors.push(`${relPath}: ICON-01 missing declared icon file package/assets/icon.svg`);
+          } else {
+            const svgRaw = readText(defaultSvgPath);
+            const iconErrs = validateIconSvg(svgRaw);
+            for (const ie of iconErrs) errors.push(`${relPath}: ${ie}`);
+            if (iconErrs.length === 0) {
+              resolvedIcon = "package/assets/icon.svg";
+              iconSvg = svgRaw.trim();
+            }
+          }
+        } else if (!CANONICAL_ICONS.has(resolvedIcon)) {
+          errors.push(`${relPath}: ICON-06 unknown canonical icon key "${resolvedIcon}" (use package/assets/icon.svg or a standard KStore key)`);
+        }
+
         apps.push({
           id: manifest.id,
           version: manifest.version,
@@ -181,7 +249,8 @@ function main() {
           name: storeMeta.name,
           tagline: storeMeta.tagline,
           description: storeMeta.description,
-          icon: storeMeta.icon || categoryMap.get(catDir).icon,
+          icon: resolvedIcon,
+          ...(iconSvg ? { iconSvg } : {}),
           featured: Boolean(storeMeta.featured),
           subsystem: storeMeta.subsystem || "Kense OS Subsystem",
           tags: Array.isArray(storeMeta.tags) ? storeMeta.tags : [],
@@ -276,4 +345,6 @@ function main() {
   );
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}
