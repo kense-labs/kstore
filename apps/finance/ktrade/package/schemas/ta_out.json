@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["symbol", "timeframe", "source", "price", "rsi14", "ema20", "ema50", "macdHist", "atr14", "vpvrPoc", "trend", "narrative", "cardBytes", "deeplink"],
+  "properties": {
+    "symbol": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "timeframe": { "type": "string", "minLength": 1, "maxLength": 16 },
+    "source": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "price": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "rsi14": { "type": "string", "minLength": 1, "maxLength": 16 },
+    "ema20": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "ema50": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "macdHist": { "type": "string", "minLength": 1, "maxLength": 24 },
+    "atr14": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "vpvrPoc": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "trend": { "type": "string", "minLength": 1, "maxLength": 24 },
+    "narrative": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "cardBytes": { "type": "integer", "minimum": 1, "maximum": 3584 },
+    "deeplink": { "type": "string", "minLength": 1, "maxLength": 256 }
+  }
+}

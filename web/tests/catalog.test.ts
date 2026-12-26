@@ -34,3 +34,15 @@ test("filterApps stays consistent with category metadata and empty queries", () 
   assert.equal(filterApps({ category: "all" }).length, catalog.apps.length);
   assert.equal(filterApps({ query: "nonexistent-app-xyz" }).length, 0);
 });
+
+test("ktrade finance plugin is indexed with ICON-01..06 SVG, 4 KAP actions, and 6 conformance cases", () => {
+  const ktrade = catalog.apps.find((a) => a.id === "ktrade");
+  assert.ok(ktrade, "expected apps/finance/ktrade in generated catalog");
+  assert.equal(ktrade.category, "finance");
+  assert.equal(ktrade.icon, "package/assets/icon.svg");
+  assert.ok(ktrade.iconSvg && ktrade.iconSvg.includes('viewBox="0 0 64 64"'));
+  assert.equal(ktrade.actions.length, 4);
+  assert.equal(ktrade.conformance.length, 6);
+  assert.ok(ktrade.runtime.contracts.total > 0);
+  assert.equal(filterApps({ category: "finance", query: "pine" }).length, 1);
+});

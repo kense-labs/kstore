@@ -1,0 +1,10 @@
+{
+  "schema": "kense-os.app.v2",
+  "protocol": "kense-os.kap.v1",
+  "id": "ktrade",
+  "version": "1.0.0",
+  "publisher": "31f2591a233eadd970cf0bcfb7b9be6485a3e00d97a18c4a8324a89e71de8749",
+  "entry": "bin/linux-arm64",
+  "surface": "console",
+  "network": "offline"
+}

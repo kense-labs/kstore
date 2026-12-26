@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { buildInstallCommands, getCategoryById, type StoreApp } from "../data/catalog";
 import { useI18n } from "../i18n";
-import { CategoryIcon } from "./Icons";
+import { AppIcon } from "./Icons";
 import { Badge, Button, CodeSnippet } from "./Primitives";
 
 export function AppCard({
@@ -25,7 +25,7 @@ export function AppCard({
             className="flex min-w-0 flex-1 cursor-pointer items-start gap-2.5 border-0 bg-transparent p-0 text-left"
           >
             <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-surface-base text-fg-default">
-              <CategoryIcon name={app.icon} size={18} strokeWidth={1.5} />
+              <AppIcon icon={app.icon} iconSvg={app.iconSvg} size={app.iconSvg ? 28 : 18} strokeWidth={1.5} />
             </span>
             <div className="min-w-0 flex-1">
               <div className="truncate text-sm font-semibold text-fg-default hover:underline">

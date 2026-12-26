@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["symbol", "timeframe", "ok", "totalTrades", "wins", "netPnlPct", "winRatePct", "profitFactor", "maxDrawdownPct", "errorLine", "errorMsg", "deeplink"],
+  "properties": {
+    "symbol": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "timeframe": { "type": "string", "minLength": 1, "maxLength": 16 },
+    "ok": { "type": "boolean" },
+    "totalTrades": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+    "wins": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+    "netPnlPct": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "winRatePct": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "profitFactor": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "maxDrawdownPct": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "errorLine": { "type": "integer", "minimum": 0, "maximum": 100000 },
+    "errorMsg": { "type": "string", "minLength": 0, "maxLength": 256 },
+    "deeplink": { "type": "string", "minLength": 1, "maxLength": 256 }
+  }
+}

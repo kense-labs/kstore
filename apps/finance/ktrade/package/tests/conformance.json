@@ -1,0 +1,107 @@
+{
+  "schema": "kense-os.conformance.v1",
+  "cases": [
+    {
+      "id": "quote.btc_1h",
+      "action": "trade.quote",
+      "input": { "symbol": "btc", "tf": "1h" },
+      "output": {
+        "symbol": "BTCUSDT",
+        "timeframe": "1h",
+        "source": "DEMO FIXTURE",
+        "price": "81133.97",
+        "rsi14": "70.7",
+        "ema20": "79626.53",
+        "trend": "BULLISH",
+        "cardBytes": 1036,
+        "deeplink": "kense-trade://open?symbol=BTCUSDT&tf=1h&ind=ema,rsi,macd"
+      }
+    },
+    {
+      "id": "ta.eth_4h",
+      "action": "trade.ta",
+      "input": { "symbol": "eth", "tf": "4h" },
+      "output": {
+        "symbol": "ETHUSDT",
+        "timeframe": "4h",
+        "source": "DEMO FIXTURE",
+        "price": "2499.32",
+        "rsi14": "54.7",
+        "ema20": "2486.70",
+        "ema50": "2427.42",
+        "macdHist": "0.20",
+        "atr14": "43.73",
+        "vpvrPoc": "2211.92",
+        "trend": "BULLISH",
+        "narrative": "ETHUSDT (4h, DEMO FIXTURE): BULLISH bias at 2499.32 (-1.18%). RSI(14)=54.7, EMA20=2486.70, VPVR POC=2211.92. Price holds above EMA20.",
+        "cardBytes": 1024,
+        "deeplink": "kense-trade://open?symbol=ETHUSDT&tf=4h&ind=ema,rsi,macd"
+      }
+    },
+    {
+      "id": "backtest.ema_cross_btc",
+      "action": "trade.backtest",
+      "input": {
+        "symbol": "BTCUSDT",
+        "tf": "1h",
+        "script": "strategy(\"EMA 9/21 Cross\", overlay=true)\nfast = ta.ema(close, 9)\nslow = ta.ema(close, 21)\nplot(fast, color=#22C55E)\nplot(slow, color=#F59E0B)\nstrategy.entry(\"L\", strategy.long, when=ta.crossover(fast, slow))\nstrategy.close(\"L\", when=ta.crossunder(fast, slow))"
+      },
+      "output": {
+        "symbol": "BTCUSDT",
+        "timeframe": "1h",
+        "ok": true,
+        "totalTrades": 2,
+        "wins": 2,
+        "netPnlPct": "45.96",
+        "winRatePct": "100.00",
+        "profitFactor": "99.00",
+        "maxDrawdownPct": "0.00",
+        "errorLine": 0,
+        "errorMsg": "",
+        "deeplink": "kense-trade://open?symbol=BTCUSDT&tf=1h&ind=ema,rsi"
+      }
+    },
+    {
+      "id": "trigger.slash_chart",
+      "action": "trade.parse_trigger",
+      "input": { "text": "/chart btc 4h" },
+      "output": {
+        "kind": "slash",
+        "command": "chart",
+        "symbol": "BTCUSDT",
+        "timeframe": "4h",
+        "cashtagCount": 0,
+        "primaryTag": "",
+        "deeplink": "kense-trade://open?symbol=BTCUSDT&tf=4h&ind=ema,rsi"
+      }
+    },
+    {
+      "id": "trigger.cashtags",
+      "action": "trade.parse_trigger",
+      "input": { "text": "Watching $ETH and $SOL breakout" },
+      "output": {
+        "kind": "cashtag",
+        "command": "",
+        "symbol": "ETHUSDT",
+        "timeframe": "1h",
+        "cashtagCount": 2,
+        "primaryTag": "ETHUSDT",
+        "deeplink": "kense-trade://open?symbol=ETHUSDT&tf=1h&ind=ema"
+      }
+    },
+    {
+      "id": "trigger.deeplink",
+      "action": "trade.parse_trigger",
+      "input": { "text": "kense-trade://open?symbol=SOLUSDT&tf=15m&ind=ema,rsi" },
+      "output": {
+        "kind": "deeplink",
+        "command": "",
+        "symbol": "SOLUSDT",
+        "timeframe": "15m",
+        "cashtagCount": 0,
+        "primaryTag": "",
+        "deeplink": "kense-trade://open?symbol=SOLUSDT&tf=15m&ind=ema,rsi"
+      }
+    }
+  ]
+}

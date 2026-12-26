@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import type { StoreApp } from "../data/catalog";
 import { useI18n } from "../i18n";
 import { AppDetailPanel, type DetailTabKey } from "./AppDetailPanel";
-import { CategoryIcon, CloseIcon, ExternalIcon } from "./Icons";
+import { AppIcon, CloseIcon, ExternalIcon } from "./Icons";
 import { Button } from "./Primitives";
 
 export function AppDetailDrawer({
@@ -40,7 +40,7 @@ export function AppDetailDrawer({
         <div className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
           <div className="flex min-w-0 items-center gap-3">
             <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-surface-base text-fg-default">
-              <CategoryIcon name={app.icon} size={19} />
+              <AppIcon icon={app.icon} iconSvg={app.iconSvg} size={app.iconSvg ? 30 : 19} />
             </span>
             <div className="min-w-0">
               <h2 className="m-0 truncate text-base font-semibold text-fg-default">

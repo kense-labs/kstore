@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { AppDetailPanel } from "../components/AppDetailPanel";
-import { CategoryIcon, ExternalIcon } from "../components/Icons";
+import { AppIcon, ExternalIcon } from "../components/Icons";
 import { Badge, Button, PageHeader } from "../components/Primitives";
 import { getAppById, getCategoryById, REPO_URL } from "../data/catalog";
 import { useI18n } from "../i18n";
@@ -40,7 +40,7 @@ export function AppDetailPage() {
         ]}
         title={
           <span className="inline-flex flex-wrap items-center gap-2">
-            <CategoryIcon name={app.icon} size={18} />
+            <AppIcon icon={app.icon} iconSvg={app.iconSvg} size={app.iconSvg ? 24 : 18} />
             <span>{pick(app.name)}</span>
             <Badge color="gray" className="font-mono">v{app.version}</Badge>
             <Badge variant="dot" status="success">KAP v1</Badge>

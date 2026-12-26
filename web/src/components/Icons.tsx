@@ -139,3 +139,26 @@ export function CategoryIcon({ name, size = 16, strokeWidth = 1.5, className }: 
       return <GridIcon {...p} />;
   }
 }
+
+export function AppIcon({
+  icon,
+  iconSvg,
+  size = 18,
+  strokeWidth = 1.5,
+  className,
+}: {
+  icon: string;
+  iconSvg?: string;
+  size?: number;
+  strokeWidth?: number;
+  className?: string;
+}) {
+  if (iconSvg) {
+    const withXmlns = /\bxmlns=/.test(iconSvg)
+      ? iconSvg
+      : iconSvg.replace(/^<svg\b/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+    const src = `data:image/svg+xml;utf8,${encodeURIComponent(withXmlns)}`;
+    return <img src={src} alt="" width={size} height={size} aria-hidden="true" className={className} />;
+  }
+  return <CategoryIcon name={icon} size={size} strokeWidth={strokeWidth} className={className} />;
+}

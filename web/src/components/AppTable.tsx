@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { getCategoryById, type StoreApp } from "../data/catalog";
 import { useI18n } from "../i18n";
-import { CategoryIcon } from "./Icons";
+import { AppIcon } from "./Icons";
 import { Badge, Button } from "./Primitives";
 
 export function AppTable({
@@ -39,7 +39,7 @@ export function AppTable({
                     className="flex cursor-pointer items-center gap-2.5 border-0 bg-transparent p-0 text-left"
                   >
                     <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-surface-base text-fg-default">
-                      <CategoryIcon name={app.icon} size={15} />
+                      <AppIcon icon={app.icon} iconSvg={app.iconSvg} size={app.iconSvg ? 24 : 15} />
                     </span>
                     <div className="min-w-0">
                       <div className="font-medium text-fg-default hover:underline">{pick(app.name)}</div>

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["symbol", "timeframe", "source", "price", "rsi14", "ema20", "trend", "cardBytes", "deeplink"],
+  "properties": {
+    "symbol": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "timeframe": { "type": "string", "minLength": 1, "maxLength": 16 },
+    "source": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "price": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "rsi14": { "type": "string", "minLength": 1, "maxLength": 16 },
+    "ema20": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "trend": { "type": "string", "minLength": 1, "maxLength": 24 },
+    "cardBytes": { "type": "integer", "minimum": 1, "maximum": 3584 },
+    "deeplink": { "type": "string", "minLength": 1, "maxLength": 256 }
+  }
+}

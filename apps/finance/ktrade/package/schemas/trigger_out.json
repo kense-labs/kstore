@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "command", "symbol", "timeframe", "cashtagCount", "primaryTag", "deeplink"],
+  "properties": {
+    "kind": { "type": "string", "minLength": 1, "maxLength": 16 },
+    "command": { "type": "string", "minLength": 0, "maxLength": 24 },
+    "symbol": { "type": "string", "minLength": 0, "maxLength": 32 },
+    "timeframe": { "type": "string", "minLength": 0, "maxLength": 16 },
+    "cashtagCount": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "primaryTag": { "type": "string", "minLength": 0, "maxLength": 32 },
+    "deeplink": { "type": "string", "minLength": 0, "maxLength": 256 }
+  }
+}

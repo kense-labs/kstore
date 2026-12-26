@@ -1,0 +1,33 @@
+{
+  "schema": "kense-os.features.v1",
+  "features": [
+    {
+      "id": "market-quote",
+      "name": "Deterministic Market Quote & Card Snapshot",
+      "gui": "KChat /quote & KStudio Watchlist > Quote Card",
+      "actions": ["trade.quote"],
+      "tests": ["quote.btc_1h"]
+    },
+    {
+      "id": "technical-analysis",
+      "name": "78-Indicator Technical Analysis & VPVR Profile",
+      "gui": "KChat /ta & KStudio KTrade Sidebar > Multi-Indicator TA",
+      "actions": ["trade.ta"],
+      "tests": ["ta.eth_4h"]
+    },
+    {
+      "id": "pine-sandbox-backtest",
+      "name": "Sandboxed Pine Script Strategy Backtesting",
+      "gui": "KStudio .pine Editor > Run Pine Backtest / KChat /backtest",
+      "actions": ["trade.backtest"],
+      "tests": ["backtest.ema_cross_btc"]
+    },
+    {
+      "id": "cross-host-triggers",
+      "name": "Slash Command, Cashtag & Deep-Link Trigger Codec",
+      "gui": "KChat Message Trigger & KStudio --open-trade-recipe",
+      "actions": ["trade.parse_trigger"],
+      "tests": ["trigger.slash_chart", "trigger.cashtags", "trigger.deeplink"]
+    }
+  ]
+}

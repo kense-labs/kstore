@@ -61,6 +61,7 @@ export interface StoreApp {
   tagline: BilingualText;
   description: BilingualText;
   icon: string;
+  iconSvg?: string;
   featured: boolean;
   subsystem: string;
   tags: string[];

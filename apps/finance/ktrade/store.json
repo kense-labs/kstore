@@ -1,0 +1,33 @@
+{
+  "schema": "kense-store.app-meta.v1",
+  "id": "ktrade",
+  "category": "finance",
+  "featured": true,
+  "icon": "package/assets/icon.svg",
+  "subsystem": "KChat + KStudio + Kense OS KAP v1",
+  "tags": [
+    "ktrade",
+    "trading",
+    "quant",
+    "pine-script",
+    "indicators",
+    "vpvr",
+    "kchat",
+    "kstudio"
+  ],
+  "maintainer": "kense-labs",
+  "license": "Apache-2.0",
+  "status": "verified",
+  "name": {
+    "zh": "KTrade 金融交易分析插件",
+    "en": "KTrade Trading Analytics"
+  },
+  "tagline": {
+    "zh": "面向 KChat、KStudio 与 Kense OS 的 100% Pure-K 量化行情、78 指标、VPVR 与 Pine 沙盒回测插件",
+    "en": "100% Pure-K quantitative analytics, 78 indicators, VPVR & sandboxed Pine backtesting plugin for KChat, KStudio, and Kense OS"
+  },
+  "description": {
+    "zh": "基于 KTrade 核心引擎打造的跨宿主金融交易分析插件：离线支持 Kense OS KAP v1 四大确定性量化动作（行情快照、78 技术指标与 VPVR 多维分析、受预算合约保护的 Pine Script 沙盒回测、斜杠命令/Cashtag/Deep-Link 触发解析），并附带完整的 Pure-K KBoot 微服务（:9010）与 `ktrade-cli`，原生协同 KChat 群聊卡片与 KStudio GPU 分屏图表。严格只读分析，不托管交易所密钥或执行无人值守实盘下单。",
+    "en": "Cross-host financial trading analytics plugin powered by the Pure-K KTrade core. Exposes four deterministic offline Kense OS KAP v1 actions (quote snapshot, 78-indicator + VPVR technical analysis, formally bounded Pine Script sandbox backtesting, and slash/cashtag/deep-link trigger parsing), paired with the Pure-K KBoot plugin service (:9010) and `ktrade-cli` for KChat cards and KStudio zero-copy GPU split charts. Strictly read-only analytics with zero exchange key custody or unattended live order execution."
+  }
+}

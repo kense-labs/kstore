@@ -20,3 +20,6 @@ web/public/catalog.json
 *.swo
 .vscode/
 .idea/
+
+# K package manager lock guard state
+.k-state/
