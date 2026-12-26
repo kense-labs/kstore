@@ -12,6 +12,7 @@ web/node_modules/
 web/dist/
 web/src/generated/
 web/public/catalog.json
+*.tsbuildinfo
 
 # OS & editor
 .DS_Store
